@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Nook &amp; Linen Home Tour</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one sticky full-bleed "camera" over real room photos; scroll drives push-ins, pans and zoom-through cuts between rooms. */
+:root{--bg:#121413;--panel:rgba(22,25,23,.74);--solid:#1d211f;--line:rgba(237,230,218,.16);--fg:#efe8dc;--muted:#b0a99b;--brass:#d0a862;
+--display:'Gloock',Georgia,serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.price{font-variant-numeric:tabular-nums;font-weight:600}.mono{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gr) 14px var(--gl);background:linear-gradient(rgba(10,11,10,.65),rgba(10,11,10,0))}
+.brand{font-family:var(--display);font-size:22px;display:flex;align-items:center;gap:10px}.brand i{width:22px;height:22px;border:1.5px solid var(--brass);border-radius:11px 11px 2px 2px}
+.nav{display:flex;gap:22px;font-size:13px}.nav a{color:#d6cfc2;text-decoration:none}.nav a:hover{color:#fff}
+.cartbtn{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;backdrop-filter:blur(10px)}
+.cartbtn b{background:var(--brass);color:#1a1710;border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 6px}
+
+#tour{height:1300vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#000}
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0}
+.shot img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter;max-width:none;user-select:none;-webkit-user-drag:none}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,214,150,.9),rgba(255,190,110,0) 60%);opacity:0;pointer-events:none;mix-blend-mode:screen;z-index:20}
+.grade{position:absolute;inset:0;pointer-events:none;z-index:21;background:linear-gradient(90deg,rgba(8,9,8,.62) 0%,rgba(8,9,8,.12) 42%,rgba(8,9,8,0) 60%),linear-gradient(0deg,rgba(8,9,8,.45),rgba(8,9,8,0) 35%)}
+.letter{position:absolute;left:0;right:0;height:5vh;background:#000;z-index:22;pointer-events:none}
+.letter.t{top:0;transform-origin:top}.letter.b{bottom:0;transform-origin:bottom}
+
+.ui{position:absolute;inset:0;z-index:30;pointer-events:none}
+.hero{position:absolute;left:var(--gl);bottom:11vh;max-width:560px;padding-right:16px}
+.hero h1{font-size:clamp(42px,6.6vw,92px);line-height:.96;margin:14px 0 18px}
+.hero p{color:#ddd6c9;max-width:42ch;margin:0 0 24px;font-size:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{pointer-events:auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;backdrop-filter:blur(10px);text-decoration:none;color:var(--fg)}
+.btn.primary{background:var(--brass);border-color:var(--brass);color:#1a1710}
+.cue{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:12px;color:#cfc8bb}.cue span{width:1px;height:34px;background:linear-gradient(var(--brass),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.room{position:absolute;left:var(--gl);bottom:7vh;width:min(360px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(14px);opacity:0}
+.room.on{pointer-events:auto}
+.room h2{font-size:34px;line-height:1.05;margin:8px 0}.room p{margin:0 0 12px;color:#d6cfc2;font-size:14px}
+.plist{display:grid;gap:4px}
+.pitem{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;padding:5px;border-radius:12px;text-align:left;width:100%;cursor:pointer}
+.pitem:hover{background:rgba(237,230,218,.07)}
+.crop{width:42px;height:42px;border-radius:9px;background-color:#2a2f2b;background-repeat:no-repeat;background-size:480% auto}
+.pitem .nm{font-size:13.5px;font-weight:600;line-height:1.25}.pitem .nm small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.add{pointer-events:auto;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}.add:hover{border-color:var(--brass);color:var(--brass)}
+.finale{position:absolute;left:50%;bottom:10vh;transform:translateX(-50%);text-align:center;width:min(580px,calc(100% - 32px));opacity:0}
+.finale.on{pointer-events:auto}.finale h2{font-size:clamp(36px,5vw,62px);line-height:1.02;margin:10px 0 12px}.finale p{color:#d6cfc2;margin:0 auto 22px;max-width:46ch}.finale .row{justify-content:center}
+.hs{position:absolute;left:0;top:0;pointer-events:none;border:0;background:none;padding:0;display:flex;align-items:center;gap:8px;opacity:0;z-index:31}
+.hs.on{pointer-events:auto}
+.hs .dot{width:18px;height:18px;border-radius:50%;background:rgba(255,250,240,.96);box-shadow:0 0 0 6px rgba(255,250,240,.25),0 2px 10px rgba(0,0,0,.4);position:relative;flex:none}
+.hs .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,250,240,.7);animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.hs .tag{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;white-space:nowrap;backdrop-filter:blur(10px);max-width:0;overflow:hidden;opacity:0;transition:max-width .3s,opacity .2s}
+.hs:hover .tag,.hs:focus-visible .tag{max-width:280px;opacity:1}.hs .tag b{color:var(--brass);margin-left:6px}
+.rail{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);display:grid;gap:4px;pointer-events:auto}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;background:none;border:0;padding:5px 0;font-size:12px;color:#c9c2b4;text-shadow:0 1px 6px #000}
+.rail button i{width:22px;height:1px;background:currentColor;transition:width .3s;box-shadow:0 0 6px #000}.rail button.act{color:#fff}.rail button.act i{width:40px;background:var(--brass)}
+.progress{position:absolute;left:0;bottom:0;height:2px;background:var(--brass);width:0;z-index:40}
+.credit{position:absolute;right:var(--gr);bottom:14px;font-size:10.5px;color:rgba(255,255,255,.8);background:rgba(0,0,0,.4);padding:3px 9px;border-radius:999px;text-decoration:none;pointer-events:auto;z-index:41}
+
+.shop{padding:96px var(--gr) 72px var(--gl);max-width:1240px;margin:0 auto}
+.shophead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.shophead h2{font-size:clamp(36px,5vw,56px);line-height:1}.shophead p{color:var(--muted);margin:10px 0 0;max-width:46ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}.chip.act{background:var(--fg);color:#1a1d1b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px}
+.card{display:grid;gap:10px;min-width:0;align-content:start}
+.ph{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:0;padding:0;width:100%;display:block;background-color:#232824;background-repeat:no-repeat;background-size:330% auto;transition:background-size .6s}
+.ph:hover{background-size:350% auto}
+.ph .rm{position:absolute;left:10px;top:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(23,26,24,.75);padding:4px 8px;border-radius:999px;color:var(--fg)}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.card h3{font-family:var(--body);font-weight:600;font-size:15px}
+.addfull{border:1px solid var(--line);background:none;border-radius:999px;padding:10px;font-size:13px;font-weight:600}.addfull:hover{background:var(--fg);color:#1a1d1b}
+footer{padding:28px var(--gr) 40px var(--gl);color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+footer details{max-width:1240px;margin:0 auto}footer summary{cursor:pointer;color:var(--fg)}footer a{color:var(--muted)}
+
+.scrim{position:fixed;inset:0;background:rgba(8,10,9,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--solid);border-left:1px solid var(--line);z-index:80;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}.dhead{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.dhead h3{font-size:24px}
+.x{background:none;border:1px solid var(--line);border-radius:999px;width:34px;height:34px}.dbody{padding:20px;overflow:auto;flex:1}
+.qv .big{width:100%;aspect-ratio:4/5;border-radius:14px;background-repeat:no-repeat;background-size:260% auto}.qv h2{font-size:32px;line-height:1.05;margin:18px 0 6px}.qv .desc{color:#d3ccbf}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px}.specs dt{color:var(--muted)}.specs dd{margin:0}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}.qty button{background:none;border:0;width:36px;height:40px}.qty span{min-width:22px;text-align:center}
+.citem{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.citem .crop{width:56px;height:56px}
+.rmv{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;padding:0}
+.dfoot{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:12px}.sub{display:flex;justify-content:space-between}.note{font-size:12.5px;color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:48px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--fg);color:#1a1d1b;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:90;opacity:0;transition:all .3s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){
+ .nav,.rail{display:none}
+ .grade{background:linear-gradient(0deg,rgba(8,9,8,.85) 0%,rgba(8,9,8,.3) 40%,rgba(8,9,8,0) 62%)}
+ .hero{bottom:9vh}.room{bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:16px}.room h2{font-size:26px}.room p{font-size:13px;margin-bottom:8px}
+ .plist{grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory}.pitem{scroll-snap-align:start;background:rgba(237,230,218,.06)}
+ .credit{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px))}
+}
+@media (prefers-reduced-motion:reduce){.cue span,.hs .dot::after{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><i></i>Nook &amp; Linen</div><nav class="nav"><a href="#tour">Home tour</a><a href="#shop">Shop</a></nav><button class="cartbtn" id="openCart">Cart <b id="cartCount">0</b></button></header>
+<section id="tour" aria-label="Scroll-driven home tour"><div class="stage" id="stage">
+ <div id="shots"></div><div class="flash" id="flash"></div><div class="grade"></div><div class="letter t" id="lt"></div><div class="letter b" id="lb"></div>
+ <div class="ui" id="ui">
+  <div class="hero" id="hero"><div class="eyebrow">Autumn / Winter home edit</div><h1>Take the tour.<br>Shop the house.</h1><p>Scroll to walk through a fully styled home. Every piece you pass is ready to ship.</p><div class="row"><button class="btn primary" data-go="1">Start the tour</button><a class="btn" href="#shop">Shop all 20 pieces</a></div><div class="cue"><span></span>Scroll to walk in</div></div>
+  <div id="rooms"></div>
+  <div class="finale" id="finale"><div class="eyebrow">4 rooms · 20 pieces</div><h2>That's the whole house.</h2><p>Buy the look room by room, or pick the one piece you came for. Furniture ships fully assembled.</p><div class="row"><button class="btn primary" id="addAll">Add the whole home</button><a class="btn" href="#shop">Browse the collection</a></div></div>
+  <nav class="rail" id="rail" aria-label="Tour stops"></nav>
+ </div>
+ <div id="hotspots"></div>
+ <a class="credit" id="credit" target="_blank" rel="noopener"></a>
+ <div class="progress" id="progress"></div>
+</div></section>
+<main class="shop" id="shop"><div class="shophead"><div><div class="eyebrow">The collection</div><h2>Everything from the tour</h2><p>Each piece is shown where it lives in the house. Tap one for sizes and materials.</p></div><div class="chips" id="chips"></div></div><div class="grid" id="grid"></div></main>
+<footer><details><summary>Concept mockup · Photo credits</summary><p>Room photos are loaded from Pinterest and belong to their original owners. For internal concept use only. Replace with licensed or original photography before publishing.</p><ul id="credits"></ul></details></footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="qv"><div class="dhead"><span class="eyebrow" id="qvRoom"></span><button class="x" data-close aria-label="Close">✕</button></div><div class="dbody qv" id="qvBody"></div><div class="dfoot"><div class="row" style="align-items:center"><div class="qty"><button id="qMinus" aria-label="Decrease">−</button><span id="qN">1</span><button id="qPlus" aria-label="Increase">+</button></div><button class="btn primary" id="qvAdd" style="flex:1">Add to cart</button></div></div></aside>
+<aside class="drawer" id="cart"><div class="dhead"><h3>Your cart</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="dbody" id="cartBody"></div><div class="dfoot"><div class="sub"><span>Subtotal</span><span class="price" id="cartSub">₹0</span></div><div class="note" id="shipNote"></div><button class="btn primary" id="checkout">Checkout</button><div class="note" id="coNote" hidden>Concept mockup: checkout isn't connected yet.</div></div></aside>
+<div class="toast" id="toast"></div>
+<script>
+const R = {"ext": {"img": "https://i.pinimg.com/originals/d1/17/e9/d117e9afe0eb34c78504efa7998ba455.jpg", "pin": "https://www.pinterest.com/pin/e1_AfqPShwKsKX99NgBdVuZvaJcmS75LODSBAbdD86aIMmxSDNHWMjW/", "by": "\u272f", "w": 1280, "h": 1067}, "living": {"img": "https://i.pinimg.com/originals/26/8b/7f/268b7f756f5d6db3ba1356f3a87f41a8.jpg", "pin": "https://www.pinterest.com/pin/e1_AfqPShwSmGQlt7z5hSDyNVjXIganDaHUtWyLy9fSYZVFe64s_RxSug/", "by": "Aesthetic Home & Living", "w": 1536, "h": 2752}, "dining": {"img": "https://i.pinimg.com/originals/ef/cc/ce/efccce37ac39335ae3b5f8f99bef8cfa.jpg", "pin": "https://www.pinterest.com/pin/e1_AfqPShy9rlu-Vs-osJO56CDQ0B6MPpnLlAMPG3Dsop9nv0ecpKiknQ/", "by": "The Dusk Interior", "w": 2000, "h": 3000}, "bedroom": {"img": "https://i.pinimg.com/originals/47/5f/fa/475ffa7c4696a83d07e3ceb5f3a1f929.jpg", "pin": "https://www.pinterest.com/pin/e1_AfqPShwvB-BTDg_Jn_kDo161jNKB8js32YolIn-TFZFwLv5ehvbNMg/", "by": "Trendora Finds \u2b50", "w": 1536, "h": 2752}, "nook": {"img": "https://i.pinimg.com/originals/8c/be/f5/8cbef5f16ea954b76eb157125adfc59a.jpg", "pin": "https://www.pinterest.com/pin/e1_AfqPShwA9oWSlSNVI2Geat80ZWoEUqA9apP8IxUu80zrWRBk5Ir54g/", "by": "Elevated Home Finds", "w": 1080, "h": 1920}};
+(() => {
+const $=s=>document.querySelector(s), fmt=n=>'₹'+n.toLocaleString('en-IN'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), sm=t=>t*t*(3-2*t), lerp=(a,b,t)=>a+(b-a)*t;
+
+/* Products pinned to real spots in each photo (x,y in % of the image) */
+const ROOMS={living:{name:'Living room',copy:'A cloud-soft bouclé sofa, a pebble oak coffee table and a hand-thrown vase, all on a chunky wool rug.'},
+ dining:{name:'Dining',copy:'An oval walnut table for six under three opal globes, with curved walnut chairs and a sideboard to match.'},
+ bedroom:{name:'Bedroom',copy:'Stonewashed linen, an oak bedside table and a mushroom lamp that glows like a candle.'},
+ nook:{name:'Reading nook',copy:'A cognac leather lounge chair, an amber arc lamp and shelves for the records and the books.'}};
+const P=[
+ {id:'sofa',room:'living',x:20,y:51,name:'Cloud Bouclé Sofa',price:84900,dims:'W 240 × D 100 × H 72 cm',mat:'Bouclé, kiln-dried oak frame',desc:'A deep, rounded seat that sits three and sprawls two.'},
+ {id:'vase',room:'living',x:62,y:56,name:'Kiln Stoneware Vase',price:2850,dims:'Ø 18 × H 26 cm',mat:'Hand-thrown stoneware',desc:'Each glaze pools a little differently.'},
+ {id:'coffee',room:'living',x:66,y:62,name:'Pebble Oak Coffee Table',price:24500,dims:'W 120 × D 70 × H 32 cm',mat:'Solid white oak',desc:'Soft, organic edges with no corners to knock into.'},
+ {id:'rug',room:'living',x:60,y:79,name:'Chunky Wool Rug',price:18900,dims:'200 × 300 cm',mat:'Hand-woven wool and jute',desc:'A thick, nubby weave that feels good underfoot.'},
+ {id:'olive',room:'living',x:77,y:45,name:'Stone Olive Planter',price:5400,dims:'Ø 45 × H 40 cm',mat:'Cast stone',desc:'Big enough for a full olive tree. Tree not included.'},
+ {id:'pendant',room:'dining',x:48,y:37,name:'Opal Globe Pendant',price:7900,dims:'Ø 30 cm, 150 cm drop',mat:'Opal glass, brass',desc:'One soft globe of light. Hang one, or three in a row.'},
+ {id:'table',room:'dining',x:35,y:60,name:'Walnut Oval Dining Table',price:56000,dims:'L 200 × W 100 × H 75 cm',mat:'Solid American walnut',desc:'Seats six without anyone losing a knee to a leg.'},
+ {id:'bowl',room:'dining',x:49,y:57,name:'Ceramic Fruit Bowl',price:2200,dims:'Ø 32 × H 10 cm',mat:'Glazed stoneware',desc:'Wide and shallow, so the fruit is the point.'},
+ {id:'chair',room:'dining',x:49,y:73,name:'Curve Walnut Chair',price:9800,dims:'W 48 × D 52 × H 78 cm',mat:'Walnut, linen seat',desc:'A curved back that holds you through a long dinner.'},
+ {id:'sideboard',room:'dining',x:72,y:51,name:'Walnut Sideboard',price:42000,dims:'W 180 × D 45 × H 75 cm',mat:'Solid walnut',desc:'Slatted doors, soft-close hinges, room for all the plates.'},
+ {id:'mushroom',room:'bedroom',x:53,y:45,name:'Fern Mushroom Lamp',price:4200,dims:'Ø 32 × H 40 cm',mat:'Glazed ceramic',desc:'A soft dome of light for the bedside.'},
+ {id:'bedside',room:'bedroom',x:60,y:65,name:'Oak Bedside Table',price:11500,dims:'W 50 × D 40 × H 55 cm',mat:'Solid white oak',desc:'One drawer, one shelf, enough room for a lamp and a book.'},
+ {id:'budvase',room:'bedroom',x:68,y:53,name:'Bud Vase',price:1200,dims:'Ø 9 × H 14 cm',mat:'Matte ceramic',desc:'For a single stem.'},
+ {id:'bedding',room:'bedroom',x:18,y:51,name:'Stonewashed Linen Set',price:8900,dims:'Queen · duvet + 2 shams',mat:'European flax linen',desc:'Pre-washed, so it starts soft and gets softer.'},
+ {id:'throw',room:'bedroom',x:38,y:73,name:'Oatmeal Knit Throw',price:3600,dims:'130 × 180 cm',mat:'Cotton-wool blend',desc:'Heavy enough for winter, breathable in summer.'},
+ {id:'lounge',room:'nook',x:36,y:62,name:'Hollis Leather Lounge Chair',price:32500,dims:'W 82 × D 85 × H 90 cm',mat:'Vegetable-tanned leather',desc:'Reclined just enough to finish the chapter.'},
+ {id:'ottoman',room:'nook',x:19,y:74,name:'Hollis Ottoman',price:12500,dims:'W 60 × D 50 × H 40 cm',mat:'Vegetable-tanned leather',desc:'The other half of the chair.'},
+ {id:'arc',room:'nook',x:48,y:40,name:'Amber Arc Floor Lamp',price:14900,dims:'Reach 120 × H 180 cm',mat:'Brass, amber glass',desc:'Arches over the chair so the light lands on the page.'},
+ {id:'glow',room:'nook',x:66,y:63,name:'Amber Mushroom Lamp',price:3900,dims:'Ø 30 × H 28 cm',mat:'Amber glass',desc:'A warm glow for the side table.'},
+ {id:'shelf',room:'nook',x:86,y:23,name:'Walnut Wall Library',price:64000,dims:'W 240 × D 35 × H 260 cm',mat:'Walnut veneer, solid edges',desc:'Floor-to-ceiling shelves sized for records and books.'}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const cropStyle=p=>`background-image:url('${R[p.room].img}');background-position:${p.x}% ${p.y}%`;
+
+/* Camera shots. Each shot: room photo + keyframes [u, focusX%, focusY%, zoom]. Shots overlap at cuts. */
+const SHOTS=[
+ {room:'ext',k:[[0,50,42,1.0],[.06,44,48,1.12],[.115,38,57,2.1],[.145,38,57,4.6]]},
+ {room:'living',k:[[.125,60,22,2.2],[.17,55,32,1.45],[.215,50,46,1.05],[.275,52,68,1.05],[.315,78,50,1.7],[.34,92,45,3.2]]},
+ {room:'dining',k:[[.325,20,30,2.4],[.37,40,34,1.35],[.415,46,42,1.05],[.47,46,64,1.05],[.51,52,36,1.9],[.535,52,36,3.6]]},
+ {room:'bedroom',k:[[.52,30,20,2.4],[.565,40,30,1.4],[.605,46,44,1.05],[.665,46,66,1.05],[.71,52,40,2.4],[.74,52,40,5.2]]},
+ {room:'nook',k:[[.725,74,60,4.4],[.77,60,55,1.6],[.805,48,48,1.05],[.865,48,68,1.05],[.9,48,58,1.3],[.925,40,40,2.6]]},
+ {room:'ext',k:[[.91,25,46,3.0],[.96,48,44,1.15],[1,50,42,1.04]]}
+];
+const ROOMWIN={living:[.2,.295],dining:[.405,.49],bedroom:[.6,.685],nook:[.8,.885]};
+const FLASH=[[.71,.745]]; // lamp-glow cut
+
+/* Build shots */
+const shotEls=SHOTS.map(s=>{const d=document.createElement('div');d.className='shot';const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';im.src=R[s.room].img;im.alt='';d.appendChild(im);$('#shots').appendChild(d);
+ return {s,d,im,w:R[s.room].w,h:R[s.room].h}});
+function cam(s,u){const k=s.k;if(u<=k[0][0])return k[0].slice(1);if(u>=k[k.length-1][0])return k[k.length-1].slice(1);
+ let i=0;while(u>k[i+1][0])i++;const t=sm((u-k[i][0])/(k[i+1][0]-k[i][0]));
+ // zoom interpolated in log space for constant-feeling speed
+ return [lerp(k[i][1],k[i+1][1],t),lerp(k[i][2],k[i+1][2],t),Math.exp(lerp(Math.log(k[i][3]),Math.log(k[i+1][3]),t))];}
+function place(o,W,H,fx,fy,z){const s0=Math.max(W/o.w,H/o.h)*z, dw=o.w*s0, dh=o.h*s0;
+ const ox=clamp(fx/100*dw-W/2,0,dw-W), oy=clamp(fy/100*dh-H/2,0,dh-H); return {s0,ox,oy};}
+
+/* Overlay DOM */
+const roomEls={};Object.entries(ROOMS).forEach(([k,r],i)=>{const el=document.createElement('div');el.className='room';
+ el.innerHTML=`<div class="eyebrow">Stop ${i+1} of 4</div><h2>${r.name}</h2><p>${r.copy}</p><div class="plist">${P.filter(p=>p.room===k).map(p=>`<div class="pitem" role="button" tabindex="0" data-qv="${p.id}"><div class="crop" style="${cropStyle(p)}"></div><div class="nm">${p.name}<small class="price">${fmt(p.price)}</small></div><button class="add" data-add="${p.id}">Add</button></div>`).join('')}</div>`;
+ $('#rooms').appendChild(el);roomEls[k]=el;});
+const hs=P.map(p=>{const b=document.createElement('button');b.className='hs';b.dataset.qv=p.id;b.setAttribute('aria-label',p.name+', '+fmt(p.price));b.tabIndex=-1;
+ b.innerHTML=`<span class="dot"></span><span class="tag">${p.name}<b>${fmt(p.price)}</b></span>`;$('#hotspots').appendChild(b);return {p,b}});
+const STOPS=[['Arrive',0],['Living',.245],['Dining',.445],['Bedroom',.64],['Nook',.835],['Whole home',.99]];
+$('#rail').innerHTML=STOPS.map(([n,u])=>`<button data-go="${u}"><span>${n}</span><i></i></button>`).join('');
+const tour=$('#tour');
+const goU=u=>scrollTo({top:tour.offsetTop+u*(tour.offsetHeight-innerHeight)+1,behavior:reduced?'auto':'smooth'});
+
+/* Cart + drawers */
+let cart={};try{cart=JSON.parse(localStorage.getItem('nl-cart3')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('nl-cart3',JSON.stringify(cart))}catch(e){}};
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+function add(id,n=1,q){cart[id]=(cart[id]||0)+n;save();renderCart();if(!q)toast(byId[id].name+' added to cart')}
+function renderCart(){const ids=Object.keys(cart).filter(i=>byId[i]&&cart[i]>0);const c=ids.reduce((s,i)=>s+cart[i],0),sub=ids.reduce((s,i)=>s+cart[i]*byId[i].price,0);
+ $('#cartCount').textContent=c;$('#cartSub').textContent=fmt(sub);$('#shipNote').textContent=sub>=25000?'Free white-glove delivery included.':sub?fmt(25000-sub)+' away from free delivery.':'';
+ $('#cartBody').innerHTML=ids.length?ids.map(i=>{const p=byId[i];return `<div class="citem"><div class="crop" style="${cropStyle(p)}"></div><div><div style="font-weight:600;font-size:14px">${p.name}</div><div class="mono">Qty ${cart[i]} · ${ROOMS[p.room].name}</div><button class="rmv" data-rm="${i}">Remove</button></div><div class="price">${fmt(p.price*cart[i])}</div></div>`}).join(''):'<div class="empty">Your cart is empty.<br>Scroll the tour and tap the white dots to shop.</div>'}
+$('#cartBody').onclick=e=>{const i=e.target.dataset.rm;if(i){delete cart[i];save();renderCart()}};
+let qid,qn=1;const open=id=>{document.querySelectorAll('.drawer').forEach(d=>d.classList.toggle('on',d.id===id));$('#scrim').classList.add('on')};
+const close=()=>{document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('on'));$('#scrim').classList.remove('on');$('#coNote').hidden=true};
+function qv(id){const p=byId[id];qid=id;qn=1;$('#qN').textContent=1;$('#qvRoom').textContent='Seen in the '+ROOMS[p.room].name.toLowerCase();
+ $('#qvBody').innerHTML=`<div class="big" style="${cropStyle(p)}" role="img" aria-label="${p.name} in the room"></div><h2>${p.name}</h2><div class="price" style="font-size:18px">${fmt(p.price)}</div><p class="desc">${p.desc}</p><dl class="specs"><dt>Size</dt><dd class="mono" style="color:var(--fg)">${p.dims}</dd><dt>Material</dt><dd>${p.mat}</dd><dt>Ships</dt><dd>5–7 working days</dd></dl>`;open('qv')}
+$('#qMinus').onclick=()=>{qn=Math.max(1,qn-1);$('#qN').textContent=qn};$('#qPlus').onclick=()=>{qn=Math.min(9,qn+1);$('#qN').textContent=qn};
+$('#qvAdd').onclick=()=>{add(qid,qn);close()};$('#openCart').onclick=()=>open('cart');$('#scrim').onclick=close;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.pitem')){e.preventDefault();qv(e.target.dataset.qv)}});
+$('#checkout').onclick=()=>$('#coNote').hidden=false;
+$('#addAll').onclick=()=>{P.forEach(p=>add(p.id,1,true));toast('All 20 pieces added');open('cart')};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){e.stopPropagation();add(a.dataset.add);return}const q=e.target.closest('[data-qv]');if(q){qv(q.dataset.qv);return}const g=e.target.closest('[data-go]');if(g){const v=+g.dataset.go;goU(v===1?.245:v)}});
+
+/* Loop */
+let U=0,mx=0,my=0,curRoom='';
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
+const stage=$('#stage');
+function frame(){
+ const W=stage.clientWidth,H=stage.clientHeight,r=tour.getBoundingClientRect();
+ const target=clamp(-r.top/(r.height-innerHeight));U+=(target-U)*(reduced?1:.09);const u=U;
+ const visible=r.bottom>0;
+ const geo={};
+ shotEls.forEach((o,i)=>{const k=o.s.k,a=k[0][0],b=k[k.length-1][0];
+  const fadeIn=i===0?1:sm(clamp((u-a)/0.02)), fadeOut=i===shotEls.length-1?1:1-sm(clamp((u-(b-0.02))/0.02));
+  const op=(u<a-0.001&&i>0)||(u>b+0.001&&i<shotEls.length-1)?0:fadeIn*fadeOut;
+  o.d.style.opacity=op;o.d.style.zIndex=i;
+  if(op<=0||!visible)return;
+  let [fx,fy,z]=cam(o.s,u); if(!reduced){fx+=mx*2.2;fy+=my*1.6}
+  const g=place(o,W,H,fx,fy,z);geo[o.s.room==='ext'?'ext'+i:o.s.room]={o,g,op};
+  const blur=reduced?0:clamp((z-2.0)*1.6,0,7);
+  o.im.style.transform=`translate3d(${-g.ox}px,${-g.oy}px,0) scale(${g.s0})`;o.im.style.filter=blur>.2?`blur(${blur}px)`:'none';});
+ // lamp flash cut
+ let fl=0;FLASH.forEach(([a,b])=>{const m=(a+b)/2;fl=Math.max(fl,1-Math.abs(u-m)/((b-a)/2))});$('#flash').style.opacity=reduced?0:clamp(fl)*.9;
+ // cinematic letterbox appears inside rooms
+ const inRoom=Object.values(ROOMWIN).some(([a,b])=>u>a-.06&&u<b+.06);const lb=inRoom?1:0;
+ $('#lt').style.transform=`scaleY(${lb})`;$('#lb').style.transform=`scaleY(${lb})`;$('#lt').style.transition=$('#lb').style.transition='transform .6s';
+ // hero / finale
+ const h=1-clamp((u-.03)/.04);$('#hero').style.opacity=h;$('#hero').style.pointerEvents=h>.5?'auto':'none';
+ const f=clamp((u-.955)/.03);$('#finale').style.opacity=f;$('#finale').classList.toggle('on',f>.5);
+ // rooms
+ let active=null;
+ for(const [k,[a,b]] of Object.entries(ROOMWIN)){const w=clamp(Math.min((u-a)/.02,(b-u)/.02));const el=roomEls[k];el.style.opacity=w;el.style.transform=`translateY(${(1-w)*16}px)`;el.classList.toggle('on',w>.5);if(w>.5)active=k;}
+ // hotspots follow the photo
+ hs.forEach(({p,b},n)=>{const G=geo[p.room];const show=active===p.room&&G&&G.op>.95;
+  if(show){const x=p.x/100*G.o.w*G.g.s0-G.g.ox,y=p.y/100*G.o.h*G.g.s0-G.g.oy;const pr=roomEls[p.room].getBoundingClientRect();const under=x>pr.left-14&&x<pr.right+14&&y>pr.top-14&&y<pr.bottom+14;const inside=!under&&x>20&&x<W-150&&y>70&&y<H-40;
+   b.style.transform=`translate(${x-9}px,${y-9}px)`;b.style.opacity=inside?1:0;b.classList.toggle('on',inside);b.tabIndex=inside?0:-1;}
+  else{b.style.opacity=0;b.classList.remove('on');b.tabIndex=-1}});
+ // credit + progress + rail
+ const roomNow=u<.13||u>.93?'ext':u<.33?'living':u<.53?'dining':u<.73?'bedroom':'nook';
+ if(roomNow!==curRoom){curRoom=roomNow;const c=$('#credit');c.href=R[roomNow].pin;c.textContent='Photo · '+(R[roomNow].by||'Pinterest')+' ↗'}
+ $('#progress').style.width=target*100+'%';
+ let ai=0;STOPS.forEach(([,su],i)=>{if(u>=su-.1)ai=i});document.querySelectorAll('#rail button').forEach((b,i)=>b.classList.toggle('act',i===ai));
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+/* Shop grid + credits */
+let fl='all';const chips=[['all','All'],...Object.entries(ROOMS).map(([k,r])=>[k,r.name])];
+function grid(){$('#chips').innerHTML=chips.map(([k,n])=>`<button class="chip${fl===k?' act':''}" data-f="${k}">${n}</button>`).join('');
+ $('#grid').innerHTML=P.filter(p=>fl==='all'||p.room===fl).map(p=>`<article class="card"><button class="ph" data-qv="${p.id}" aria-label="View ${p.name}" style="${cropStyle(p)}"><span class="rm">${ROOMS[p.room].name}</span></button><div class="meta"><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span></div><div class="mono">${p.dims}</div><button class="addfull" data-add="${p.id}">Add to cart</button></article>`).join('')}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fl=b.dataset.f;grid()}};grid();renderCart();
+$('#credits').innerHTML=Object.entries(R).map(([k,v])=>`<li>${k}: <a href="${v.pin}" target="_blank" rel="noopener">${v.by||'Pinterest pin'}</a></li>`).join('');
+})();
+</script>
+</body>
+</html>
