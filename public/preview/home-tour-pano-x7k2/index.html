@@ -23,7 +23,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 .cartbtn{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;backdrop-filter:blur(10px)}
 .cartbtn b{background:var(--brass);color:#1a1710;border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 6px}
 
-#tour{height:1100vh;position:relative}
+#tour{height:1300vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#000}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #gl.drag{cursor:grabbing}
@@ -150,16 +150,18 @@ const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const cropStyle=p=>`background-image:url('${PANO[p.room]}');background-position:${(p.u*100).toFixed(1)}% ${(p.v*100).toFixed(1)}%`;
 
 /* Scroll timeline. Each shot = one panorama; keyframes [scroll, look-across u, look-down v, field of view]. Shots overlap at each doorway cut. */
-const SHOTS=[
- {room:'ext',k:[[0,.52,.52,102],[.07,.52,.53,90],[.12,.525,.53,30]]},
- {room:'living',k:[[.105,.52,.56,50],[.15,.52,.57,100],[.2,.47,.57,100],[.255,.36,.53,96],[.31,.66,.56,100],[.355,.895,.53,58],[.375,.895,.53,28]]},
- {room:'dining',k:[[.36,.5,.56,50],[.4,.5,.57,100],[.46,.6,.55,98],[.51,.8,.52,100],[.55,1.115,.53,58],[.57,1.115,.53,28]]},
- {room:'bedroom',k:[[.555,.52,.56,50],[.6,.53,.58,100],[.66,.62,.56,96],[.71,.84,.52,100],[.75,1.09,.53,58],[.77,1.09,.53,28]]},
- {room:'nook',k:[[.755,.4,.56,50],[.8,.42,.57,100],[.855,.55,.54,98],[.895,.72,.5,96],[.925,.72,.5,60]]},
- {room:'ext',k:[[.91,.525,.52,52],[.965,.52,.52,98],[1,.52,.52,104]]}
+/* Each room: keyframes [scroll, look-across u, look-down v, field of view] while standing in it.
+   Between one room's last key and the next room's first key, the camera walks forward through the doorway. */
+const SEQ=[
+ {room:'ext',k:[[0,.52,.52,102],[.07,.52,.53,94],[.095,.525,.53,88]]},
+ {room:'living',k:[[.155,.52,.56,92],[.2,.5,.57,100],[.25,.37,.53,96],[.3,.66,.56,100],[.335,.895,.53,90]]},
+ {room:'dining',k:[[.395,.5,.56,92],[.43,.5,.57,100],[.47,.6,.55,98],[.51,.8,.52,100],[.535,1.115,.53,90]]},
+ {room:'bedroom',k:[[.595,.52,.56,92],[.63,.53,.58,100],[.67,.62,.56,96],[.71,.84,.52,100],[.735,1.09,.53,90]]},
+ {room:'nook',k:[[.795,.4,.56,92],[.825,.42,.57,100],[.86,.55,.54,98],[.885,.72,.5,96],[.9,.72,.5,92]]},
+ {room:'ext',k:[[.955,.525,.52,92],[1,.52,.52,104]]}
 ];
-const ROOMWIN={living:[.16,.335],dining:[.405,.53],bedroom:[.605,.73],nook:[.805,.9]};
-const STOPS=[['Arrive',0],['Living',.2],['Dining',.44],['Bedroom',.64],['Nook',.83],['Whole home',.99]];
+const ROOMWIN={living:[.175,.325],dining:[.41,.525],bedroom:[.61,.725],nook:[.81,.895]};
+const STOPS=[['Arrive',0],['Living',.23],['Dining',.45],['Bedroom',.65],['Nook',.84],['Whole home',.995]];
 function cam(s,u){ const k=s.k; if(u<=k[0][0]) return k[0].slice(1); if(u>=k[k.length-1][0]) return k[k.length-1].slice(1);
   let i=0; while(u>k[i+1][0]) i++; const t=sm((u-k[i][0])/(k[i+1][0]-k[i][0]));
   return [lerp(k[i][1],k[i+1][1],t),lerp(k[i][2],k[i+1][2],t),Math.exp(lerp(Math.log(k[i][3]),Math.log(k[i+1][3]),t))]; }
@@ -211,10 +213,21 @@ const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(74,1,.1,200);
 const loader=new THREE.TextureLoader(), tex={};
 let pending=Object.keys(PANO).length;
 Object.entries(PANO).forEach(([k,url])=>{ tex[k]=loader.load(url,t=>{ t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); t.needsUpdate=true; if(--pending===0){ const l=$('#load'); l.style.opacity=0; setTimeout(()=>l.hidden=true,700);} }); });
-const geo=new THREE.SphereGeometry(50,96,64); geo.scale(-1,1,1);
-const shots=SHOTS.map((s,i)=>{ const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex[s.room],transparent:true,depthTest:false,depthWrite:false})); m.renderOrder=i; m.visible=false; scene.add(m); return {s,m}; });
-// direction for a point of the panorama: u across, v down
+// direction for a point of a panorama: u across, v down
 const dir=(u,v,out=new THREE.Vector3())=>{ const ph=u*2*Math.PI, th=v*Math.PI; return out.set(Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th)); };
+// Place every room's panorama sphere in one shared space: the next room sits just beyond the doorway,
+// turned so its entry view lines up with the doorway you walked through.
+const RAD=10, STEP=6.5;
+const geo=new THREE.SphereGeometry(RAD,96,64); geo.scale(-1,1,1);
+SEQ.forEach((s,i)=>{
+  if(i===0){ s.o=0; s.pos=new THREE.Vector3(); }
+  else { const a=SEQ[i-1], ka=a.k[a.k.length-1], kb=s.k[0], wu=ka[1]-a.o;
+    s.o=kb[1]-wu; s.t0=ka[0]; s.t1=kb[0];
+    s.pos=a.pos.clone().add(dir(wu,.5).setY(0).normalize().multiplyScalar(STEP)); }
+  s.mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex[s.room],transparent:true,depthTest:false,depthWrite:false}));
+  s.mesh.position.copy(s.pos); s.mesh.rotation.y=2*Math.PI*s.o; s.mesh.renderOrder=i; s.mesh.visible=false; scene.add(s.mesh);
+});
+const wdir=(s,u,v,out)=>dir(u-s.o,v,out); // room-local panorama point -> world direction
 let W=0,H=0;
 function resize(){ W=stage.clientWidth; H=stage.clientHeight; renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); }
 addEventListener('resize',resize); resize();
@@ -234,20 +247,32 @@ function frame(){
   let roomNow=null; for(const [k,[a,b]] of Object.entries(ROOMWIN)) if(u>a-.05&&u<b+.05) roomNow=k;
   if(roomNow!==lastRoom){ lastRoom=roomNow; tOffU=0; tOffV=0; }
   offU+=(tOffU-offU)*.15; offV+=(tOffV-offV)*.15;
-  let top=null;
-  shots.forEach(({s,m},i)=>{ const k=s.k,a=k[0][0],b=k[k.length-1][0];
-    const fin=i===0?1:sm(clamp((u-a)/.022)), fout=i===shots.length-1?1:1-sm(clamp((u-(b-.022))/.022));
-    const op=(u<a&&i>0)||(u>b&&i<shots.length-1)?0:fin*fout; m.visible=op>0.001; m.material.opacity=op; if(op>0.001) top={s,op}; });
-  if(top){ let [lu,lv,fov]=cam(top.s,u); if(camera.aspect<.8) fov=Math.min(118,fov*1.18);
-    dir(lu+offU,clamp(lv+offV,.08,.92),look); camera.lookAt(look); camera.fov=fov; camera.updateProjectionMatrix();
-    canvas.style.filter=(!reduced&&fov<46)?`blur(${((46-fov)/4).toFixed(1)}px)`:'none'; }
+  // find the room we're in, or the doorway walk we're part-way through
+  let i=SEQ.length-1; for(let j=0;j<SEQ.length;j++){ const k=SEQ[j].k; if(u<k[k.length-1][0]){ i=j; break; } }
+  SEQ.forEach(s=>s.mesh.visible=false);
+  const S=SEQ[i]; let fov, here=null;
+  if(i>0&&u>S.t0&&u<S.t1){ // walking from the previous room into this one
+    const A=SEQ[i-1], s=sm((u-S.t0)/(S.t1-S.t0));
+    const [ua,va,fa]=cam(A,S.t0), [ub,vb,fb]=cam(S,S.t1);
+    camera.position.lerpVectors(A.pos,S.pos,s);
+    look.copy(wdir(A,ua+offU*(1-s),va)).lerp(wdir(S,ub,vb,tmp),s).normalize();
+    fov=lerp(fa,fb,s)*(1-.1*Math.sin(Math.PI*s)); // a slight narrowing mid-step, like eyes focusing on the doorway
+    A.mesh.visible=true; A.mesh.material.opacity=1;
+    S.mesh.visible=true; S.mesh.material.opacity=sm(clamp((s-.32)/.4));
+  } else {
+    let lu,lv; [lu,lv,fov]=cam(S,u); camera.position.copy(S.pos);
+    wdir(S,lu+offU,clamp(lv+offV,.08,.92),look);
+    S.mesh.visible=true; S.mesh.material.opacity=1; here=S;
+  }
+  if(camera.aspect<.8) fov=Math.min(118,fov*1.18);
+  camera.lookAt(tmp.copy(camera.position).add(look)); camera.fov=fov; camera.updateProjectionMatrix();
   if(visible) renderer.render(scene,camera);
   // overlays
   const h=1-clamp((u-.025)/.035); $('#hero').style.opacity=h; $('#hero').style.pointerEvents=h>.5?'auto':'none';
   const f=clamp((u-.955)/.03); $('#finale').style.opacity=f; $('#finale').classList.toggle('on',f>.5);
   let active=null; for(const [k,[a,b]] of Object.entries(ROOMWIN)){ const w=clamp(Math.min((u-a)/.02,(b-u)/.02)); const el=roomEls[k]; el.style.opacity=w; el.style.transform=`translateY(${(1-w)*16}px)`; el.classList.toggle('on',w>.5); if(w>.5) active=k; }
   if(active&&!hintShown){ hintShown=true; const hn=$('#hint'); hn.style.opacity=1; setTimeout(()=>hn.style.opacity=0,4500); }
-  hs.forEach(({p,b})=>{ let on=false; if(active===p.room&&top&&top.s.room===p.room&&top.op>.97){ tmp.copy(dir(p.u,p.v)).multiplyScalar(40).project(camera);
+  hs.forEach(({p,b})=>{ let on=false; if(active===p.room&&here&&here.room===p.room){ wdir(here,p.u,p.v,tmp).multiplyScalar(RAD*.8).add(here.pos).project(camera);
       if(tmp.z<1){ const x=(tmp.x*.5+.5)*W, y=(-tmp.y*.5+.5)*H; const pr=roomEls[p.room].getBoundingClientRect(); const under=x>pr.left-14&&x<pr.right+14&&y>pr.top-14&&y<pr.bottom+14;
         on=!under&&x>20&&x<W-150&&y>70&&y<H-30; if(on) b.style.transform=`translate(${x-9}px,${y-9}px)`; } }
     b.style.opacity=on?1:0; b.classList.toggle('on',on); b.tabIndex=on?0:-1; });
