@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Nook &amp; Linen 360 Home Tour</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one sticky 360° viewer; scroll turns the view around each room and zooms through doorways into the next. Shop grid below. */
+:root{--bg:#121413;--panel:rgba(22,25,23,.74);--solid:#1d211f;--line:rgba(237,230,218,.16);--fg:#efe8dc;--muted:#b0a99b;--brass:#d0a862;
+--display:'Gloock',Georgia,serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.price{font-variant-numeric:tabular-nums;font-weight:600}.mono{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.top{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gr) 14px var(--gl);background:linear-gradient(rgba(10,11,10,.6),rgba(10,11,10,0))}
+.brand{font-family:var(--display);font-size:22px;display:flex;align-items:center;gap:10px}.brand i{width:22px;height:22px;border:1.5px solid var(--brass);border-radius:11px 11px 2px 2px}
+.nav{display:flex;gap:22px;font-size:13px}.nav a{color:#ddd6c9;text-decoration:none}.nav a:hover{color:#fff}
+.cartbtn{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;backdrop-filter:blur(10px)}
+.cartbtn b{background:var(--brass);color:#1a1710;border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 6px}
+
+#tour{height:1100vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#000}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#gl.drag{cursor:grabbing}
+.grade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,9,8,.55) 0%,rgba(8,9,8,.1) 40%,rgba(8,9,8,0) 60%),radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:#121413;color:var(--muted);font-size:13px;letter-spacing:.08em;z-index:50;transition:opacity .6s}
+.ui{position:absolute;inset:0;pointer-events:none}
+.hero{position:absolute;left:var(--gl);bottom:11vh;max-width:560px;padding-right:16px}
+.hero h1{font-size:clamp(42px,6.6vw,92px);line-height:.96;margin:14px 0 18px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero p{color:#e4ddd0;max-width:42ch;margin:0 0 24px;font-size:16px;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{pointer-events:auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;backdrop-filter:blur(10px);text-decoration:none;color:var(--fg)}
+.btn.primary{background:var(--brass);border-color:var(--brass);color:#1a1710}
+.cue{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:12px;color:#ddd6c9}.cue span{width:1px;height:34px;background:linear-gradient(var(--brass),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.room{position:absolute;left:var(--gl);bottom:7vh;width:min(360px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(14px);opacity:0}
+.room.on{pointer-events:auto}
+.room h2{font-size:34px;line-height:1.05;margin:8px 0}.room p{margin:0 0 12px;color:#d6cfc2;font-size:14px}
+.plist{display:grid;gap:4px}
+.pitem{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;padding:5px;border-radius:12px;text-align:left;width:100%;cursor:pointer}
+.pitem:hover{background:rgba(237,230,218,.07)}
+.crop{width:42px;height:42px;border-radius:9px;background-color:#2a2f2b;background-repeat:no-repeat;background-size:1400% auto}
+.pitem .nm{font-size:13.5px;font-weight:600;line-height:1.25}.pitem .nm small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.add{pointer-events:auto;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}.add:hover{border-color:var(--brass);color:var(--brass)}
+.finale{position:absolute;left:50%;bottom:10vh;transform:translateX(-50%);text-align:center;width:min(580px,calc(100% - 32px));opacity:0}
+.finale.on{pointer-events:auto}.finale h2{font-size:clamp(36px,5vw,62px);line-height:1.02;margin:10px 0 12px;text-shadow:0 2px 24px rgba(0,0,0,.4)}.finale p{color:#e4ddd0;margin:0 auto 22px;max-width:46ch;text-shadow:0 1px 14px rgba(0,0,0,.5)}.finale .row{justify-content:center}
+.hs{position:absolute;left:0;top:0;pointer-events:none;border:0;background:none;padding:0;display:flex;align-items:center;gap:8px;opacity:0}
+.hs.on{pointer-events:auto}
+.hs .dot{width:18px;height:18px;border-radius:50%;background:rgba(255,250,240,.96);box-shadow:0 0 0 6px rgba(255,250,240,.25),0 2px 10px rgba(0,0,0,.4);position:relative;flex:none}
+.hs .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,250,240,.7);animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.hs .tag{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;white-space:nowrap;backdrop-filter:blur(10px);max-width:0;overflow:hidden;opacity:0;transition:max-width .3s,opacity .2s}
+.hs:hover .tag,.hs:focus-visible .tag{max-width:280px;opacity:1}.hs .tag b{color:var(--brass);margin-left:6px}
+.rail{position:absolute;right:var(--gr);top:50%;transform:translateY(-50%);display:grid;gap:4px;pointer-events:auto}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;background:none;border:0;padding:5px 0;font-size:12px;color:#d3ccbe;text-shadow:0 1px 6px #000}
+.rail button i{width:22px;height:1px;background:currentColor;transition:width .3s;box-shadow:0 0 6px #000}.rail button.act{color:#fff}.rail button.act i{width:40px;background:var(--brass)}
+.hint{position:absolute;left:50%;top:80px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;backdrop-filter:blur(10px);white-space:nowrap;opacity:0;transition:opacity .5s}
+.progress{position:absolute;left:0;bottom:0;height:2px;background:var(--brass);width:0}
+
+.shop{padding:96px var(--gr) 72px var(--gl);max-width:1240px;margin:0 auto}
+.shophead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.shophead h2{font-size:clamp(36px,5vw,56px);line-height:1}.shophead p{color:var(--muted);margin:10px 0 0;max-width:46ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted)}.chip.act{background:var(--fg);color:#1a1d1b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px}
+.card{display:grid;gap:10px;min-width:0;align-content:start}
+.ph{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:0;padding:0;width:100%;display:block;background-color:#232824;background-repeat:no-repeat;background-size:900% auto;transition:background-size .6s}
+.ph:hover{background-size:960% auto}
+.ph .rm{position:absolute;left:10px;top:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(23,26,24,.75);padding:4px 8px;border-radius:999px;color:var(--fg)}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.card h3{font-family:var(--body);font-weight:600;font-size:15px}
+.addfull{border:1px solid var(--line);background:none;border-radius:999px;padding:10px;font-size:13px;font-weight:600}.addfull:hover{background:var(--fg);color:#1a1d1b}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:72px;padding-top:28px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.perks b{display:block;color:var(--fg);font-weight:600;margin-bottom:2px}
+footer{padding:28px var(--gr) 40px var(--gl);color:var(--muted);font-size:12px;border-top:1px solid var(--line);text-align:center}
+
+.scrim{position:fixed;inset:0;background:rgba(8,10,9,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--solid);border-left:1px solid var(--line);z-index:80;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}.dhead{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.dhead h3{font-size:24px}
+.x{background:none;border:1px solid var(--line);border-radius:999px;width:34px;height:34px}.dbody{padding:20px;overflow:auto;flex:1}
+.qv .big{width:100%;aspect-ratio:4/5;border-radius:14px;background-repeat:no-repeat;background-size:700% auto}.qv h2{font-size:32px;line-height:1.05;margin:18px 0 6px}.qv .desc{color:#d3ccbf}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px}.specs dt{color:var(--muted)}.specs dd{margin:0}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}.qty button{background:none;border:0;width:36px;height:40px}.qty span{min-width:22px;text-align:center}
+.citem{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.citem .crop{width:56px;height:56px}
+.rmv{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;padding:0}
+.dfoot{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:12px}.sub{display:flex;justify-content:space-between}.note{font-size:12.5px;color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:48px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--fg);color:#1a1d1b;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:90;opacity:0;transition:all .3s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){
+ .nav,.rail{display:none}
+ .grade{background:linear-gradient(0deg,rgba(8,9,8,.8) 0%,rgba(8,9,8,.25) 40%,rgba(8,9,8,0) 60%)}
+ .hero{bottom:9vh}.room{bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:16px}.room h2{font-size:26px}.room p{font-size:13px;margin-bottom:8px}
+ .plist{grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory}.pitem{scroll-snap-align:start;background:rgba(237,230,218,.06)}
+}
+@media (prefers-reduced-motion:reduce){.cue span,.hs .dot::after{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><i></i>Nook &amp; Linen</div><nav class="nav"><a href="#tour">Home tour</a><a href="#shop">Shop</a><a href="#perks">Delivery</a></nav><button class="cartbtn" id="openCart">Cart <b id="cartCount">0</b></button></header>
+<section id="tour" aria-label="Scroll-driven 360 degree home tour"><div class="stage" id="stage">
+ <canvas id="gl"></canvas><div class="grade"></div><div class="load" id="load">Opening the front door…</div>
+ <div id="hotspots"></div>
+ <div class="ui">
+  <div class="hero" id="hero"><div class="eyebrow">Autumn / Winter home edit · 360° tour</div><h1>Take the tour.<br>Shop the house.</h1><p>Scroll to walk through a fully styled home, room by room. Drag any time to look around. Every piece you see ships in 5–7 days.</p><div class="row"><button class="btn primary" data-go="1">Start the tour</button><a class="btn" href="#shop">Shop all 14 pieces</a></div><div class="cue"><span></span>Scroll to step inside</div></div>
+  <div id="rooms"></div>
+  <div class="finale" id="finale"><div class="eyebrow">4 rooms · 14 pieces</div><h2>That's the whole house.</h2><p>Buy the look room by room, or pick the one piece you came for. Furniture ships fully assembled.</p><div class="row"><button class="btn primary" id="addAll">Add the whole home</button><a class="btn" href="#shop">Browse the collection</a></div></div>
+  <div class="hint" id="hint">Drag to look around the room</div>
+  <nav class="rail" id="rail" aria-label="Tour stops"></nav>
+ </div>
+ <div class="progress" id="progress"></div>
+</div></section>
+<main class="shop" id="shop"><div class="shophead"><div><div class="eyebrow">The collection</div><h2>Everything from the tour</h2><p>Each piece is shown where it lives in the house. Tap one for sizes and materials.</p></div><div class="chips" id="chips"></div></div><div class="grid" id="grid"></div>
+ <div class="perks" id="perks"><div><b>Free delivery over ₹25,000</b>White-glove delivery and placement for furniture.</div><div><b>30-day returns</b>Live with it first. Free pickup if it isn't right.</div><div><b>Made to last</b>Solid oak and walnut frames, 10-year warranty.</div><div><b>Talk to a stylist</b>Free 20-minute room consult with any order.</div></div></main>
+<footer>Nook &amp; Linen · Concept storefront · Room images are AI-generated renders · Prices in INR, inclusive of GST</footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="qv"><div class="dhead"><span class="eyebrow" id="qvRoom"></span><button class="x" data-close aria-label="Close">✕</button></div><div class="dbody qv" id="qvBody"></div><div class="dfoot"><div class="row" style="align-items:center"><div class="qty"><button id="qMinus" aria-label="Decrease">−</button><span id="qN">1</span><button id="qPlus" aria-label="Increase">+</button></div><button class="btn primary" id="qvAdd" style="flex:1">Add to cart</button></div></div></aside>
+<aside class="drawer" id="cart"><div class="dhead"><h3>Your cart</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="dbody" id="cartBody"></div><div class="dfoot"><div class="sub"><span>Subtotal</span><span class="price" id="cartSub">₹0</span></div><div class="note" id="shipNote"></div><button class="btn primary" id="checkout">Checkout</button><div class="note" id="coNote" hidden>Concept storefront: checkout isn't connected yet.</div></div></aside>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+const $=s=>document.querySelector(s), fmt=n=>'₹'+n.toLocaleString('en-IN'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), sm=t=>t*t*(3-2*t), lerp=(a,b,t)=>a+(b-a)*t;
+const PANO={ext:'pano/exterior.jpg',living:'pano/living.jpg',dining:'pano/dining.jpg',bedroom:'pano/bedroom.jpg',nook:'pano/nook.jpg'};
+
+/* Products pinned to their spot in each panorama: u = across (0..1), v = down (0..1) */
+const ROOMS={living:{name:'Living room',copy:'A deep sage bouclé sofa under a warm arches print, a brass floor lamp and a hand-thrown vase on a walnut table.'},
+ dining:{name:'Dining',copy:'A round walnut table for six under one big opal globe, with cane-seat oak chairs and a bowl of fruit.'},
+ bedroom:{name:'Bedroom',copy:'A low oak bed in rumpled linen, glowing mushroom lamps either side and a waffle throw in rust.'},
+ nook:{name:'Reading nook',copy:'A cognac leather lounge chair, open shelving for the books you actually read, and one big plant.'}};
+const P=[
+ {id:'sofa',room:'living',u:.52,v:.62,name:'Moss Bouclé Sofa',price:84900,dims:'W 220 × D 95 × H 78 cm',mat:'Bouclé, kiln-dried oak frame',desc:'Deep 72 cm seat with feather-wrapped cushions. Sits three, sprawls two.'},
+ {id:'lamp',room:'living',u:.332,v:.39,name:'Linen Drum Floor Lamp',price:12400,dims:'Ø 45 × H 165 cm',mat:'Brushed brass, washed linen',desc:'Warm, glare-free light through a linen drum. E27 bulb included.'},
+ {id:'vase',room:'living',u:.512,v:.69,name:'Kiln Stoneware Vase',price:2850,dims:'Ø 22 × H 32 cm',mat:'Hand-thrown stoneware',desc:'Each glaze pools a little differently.'},
+ {id:'rug',room:'living',u:.74,v:.86,name:'Ridge Wool Rug',price:18900,dims:'250 × 350 cm',mat:'Hand-loomed wool',desc:'A deep ridged pile that feels good underfoot.'},
+ {id:'art',room:'living',u:.512,v:.37,name:'Dusk Arches Print',price:6500,dims:'90 × 130 cm, framed',mat:'Giclée on cotton rag, walnut frame',desc:'Limited run of 200, signed and numbered.'},
+ {id:'table',room:'dining',u:.6,v:.63,name:'Walnut Round Dining Table',price:56000,dims:'Ø 160 × H 75 cm',mat:'Solid American walnut',desc:'Seats six around one solid pedestal, so nobody loses a knee to a leg.'},
+ {id:'pendant',room:'dining',u:.5,v:.37,name:'Opal Globe Pendant',price:7900,dims:'Ø 50 cm, 150 cm drop',mat:'Mouth-blown opal glass, brass',desc:'One soft globe of light. Dimmable, adjustable drop.'},
+ {id:'bowl',room:'dining',u:.505,v:.59,name:'Ash Glaze Fruit Bowl',price:2200,dims:'Ø 34 × H 10 cm',mat:'Stoneware, ash glaze',desc:'Wide and shallow, so the fruit is the point.'},
+ {id:'bed',room:'bedroom',u:.6,v:.66,name:'Lowline Oak Bed',price:68000,dims:'King · W 200 × L 215 cm',mat:'Solid white oak, linen headboard',desc:'Low to the floor with a padded linen headboard for reading in bed.'},
+ {id:'mushroom',room:'bedroom',u:.653,v:.505,name:'Fern Mushroom Lamp',price:4200,dims:'Ø 30 × H 40 cm',mat:'Glazed ceramic',desc:'A soft dome of amber light for the bedside.'},
+ {id:'throw',room:'bedroom',u:.34,v:.76,name:'Rust Waffle Throw',price:3600,dims:'130 × 180 cm',mat:'Organic cotton waffle',desc:'Heavy enough for winter, breathable enough for summer.'},
+ {id:'chair',room:'nook',u:.37,v:.6,name:'Hollis Lounge Chair',price:32500,dims:'W 80 × D 88 × H 76 cm',mat:'Vegetable-tanned leather, walnut',desc:'Reclined just enough to finish the chapter.'},
+ {id:'plant',room:'nook',u:.495,v:.66,name:'Terrazzo Planter',price:3900,dims:'Ø 45 × H 50 cm',mat:'Cast terrazzo, drainage tray',desc:'Big enough for a fiddle-leaf fig. Plant not included.'},
+ {id:'shelf',room:'nook',u:.76,v:.44,name:'Alder Open Shelf',price:21500,dims:'W 160 × D 35 × H 200 cm',mat:'Solid alder, blackened steel',desc:'Five deep shelves that hold real books, not just plants.'}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const cropStyle=p=>`background-image:url('${PANO[p.room]}');background-position:${(p.u*100).toFixed(1)}% ${(p.v*100).toFixed(1)}%`;
+
+/* Scroll timeline. Each shot = one panorama; keyframes [scroll, look-across u, look-down v, field of view]. Shots overlap at each doorway cut. */
+const SHOTS=[
+ {room:'ext',k:[[0,.52,.52,102],[.07,.52,.53,90],[.12,.525,.53,30]]},
+ {room:'living',k:[[.105,.52,.56,50],[.15,.52,.57,100],[.2,.47,.57,100],[.255,.36,.53,96],[.31,.66,.56,100],[.355,.895,.53,58],[.375,.895,.53,28]]},
+ {room:'dining',k:[[.36,.5,.56,50],[.4,.5,.57,100],[.46,.6,.55,98],[.51,.8,.52,100],[.55,1.115,.53,58],[.57,1.115,.53,28]]},
+ {room:'bedroom',k:[[.555,.52,.56,50],[.6,.53,.58,100],[.66,.62,.56,96],[.71,.84,.52,100],[.75,1.09,.53,58],[.77,1.09,.53,28]]},
+ {room:'nook',k:[[.755,.4,.56,50],[.8,.42,.57,100],[.855,.55,.54,98],[.895,.72,.5,96],[.925,.72,.5,60]]},
+ {room:'ext',k:[[.91,.525,.52,52],[.965,.52,.52,98],[1,.52,.52,104]]}
+];
+const ROOMWIN={living:[.16,.335],dining:[.405,.53],bedroom:[.605,.73],nook:[.805,.9]};
+const STOPS=[['Arrive',0],['Living',.2],['Dining',.44],['Bedroom',.64],['Nook',.83],['Whole home',.99]];
+function cam(s,u){ const k=s.k; if(u<=k[0][0]) return k[0].slice(1); if(u>=k[k.length-1][0]) return k[k.length-1].slice(1);
+  let i=0; while(u>k[i+1][0]) i++; const t=sm((u-k[i][0])/(k[i+1][0]-k[i][0]));
+  return [lerp(k[i][1],k[i+1][1],t),lerp(k[i][2],k[i+1][2],t),Math.exp(lerp(Math.log(k[i][3]),Math.log(k[i+1][3]),t))]; }
+
+/* ---------- Cart, drawers ---------- */
+let cart={};try{cart=JSON.parse(localStorage.getItem('nl-cart360')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('nl-cart360',JSON.stringify(cart))}catch(e){}};
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
+function add(id,n=1,q){cart[id]=(cart[id]||0)+n;save();renderCart();if(!q)toast(byId[id].name+' added to cart')}
+function renderCart(){const ids=Object.keys(cart).filter(i=>byId[i]&&cart[i]>0);const c=ids.reduce((s,i)=>s+cart[i],0),sub=ids.reduce((s,i)=>s+cart[i]*byId[i].price,0);
+ $('#cartCount').textContent=c;$('#cartSub').textContent=fmt(sub);$('#shipNote').textContent=sub>=25000?'Free white-glove delivery included.':sub?fmt(25000-sub)+' away from free delivery.':'';
+ $('#cartBody').innerHTML=ids.length?ids.map(i=>{const p=byId[i];return `<div class="citem"><div class="crop" style="${cropStyle(p)}"></div><div><div style="font-weight:600;font-size:14px">${p.name}</div><div class="mono">Qty ${cart[i]} · ${ROOMS[p.room].name}</div><button class="rmv" data-rm="${i}">Remove</button></div><div class="price">${fmt(p.price*cart[i])}</div></div>`}).join(''):'<div class="empty">Your cart is empty.<br>Scroll the tour and tap the white dots to shop.</div>'}
+$('#cartBody').onclick=e=>{const i=e.target.dataset.rm;if(i){delete cart[i];save();renderCart()}};
+let qid,qn=1;const open=id=>{document.querySelectorAll('.drawer').forEach(d=>d.classList.toggle('on',d.id===id));$('#scrim').classList.add('on')};
+const close=()=>{document.querySelectorAll('.drawer').forEach(d=>d.classList.remove('on'));$('#scrim').classList.remove('on');$('#coNote').hidden=true};
+function qv(id){const p=byId[id];qid=id;qn=1;$('#qN').textContent=1;$('#qvRoom').textContent='Seen in the '+ROOMS[p.room].name.toLowerCase();
+ $('#qvBody').innerHTML=`<div class="big" style="${cropStyle(p)}" role="img" aria-label="${p.name} in the room"></div><h2>${p.name}</h2><div class="price" style="font-size:18px">${fmt(p.price)}</div><p class="desc">${p.desc}</p><dl class="specs"><dt>Size</dt><dd class="mono" style="color:var(--fg)">${p.dims}</dd><dt>Material</dt><dd>${p.mat}</dd><dt>Ships</dt><dd>5–7 working days</dd></dl>`;open('qv')}
+$('#qMinus').onclick=()=>{qn=Math.max(1,qn-1);$('#qN').textContent=qn};$('#qPlus').onclick=()=>{qn=Math.min(9,qn+1);$('#qN').textContent=qn};
+$('#qvAdd').onclick=()=>{add(qid,qn);close()};$('#openCart').onclick=()=>open('cart');$('#scrim').onclick=close;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.pitem')){e.preventDefault();qv(e.target.dataset.qv)}});
+$('#checkout').onclick=()=>$('#coNote').hidden=false;
+$('#addAll').onclick=e=>{e.stopPropagation();P.forEach(p=>add(p.id,1,true));toast('All 14 pieces added to cart');open('cart')};
+
+/* ---------- Overlay DOM ---------- */
+const roomEls={};Object.entries(ROOMS).forEach(([k,r],i)=>{const el=document.createElement('div');el.className='room';
+ el.innerHTML=`<div class="eyebrow">Stop ${i+1} of 4</div><h2>${r.name}</h2><p>${r.copy}</p><div class="plist">${P.filter(p=>p.room===k).map(p=>`<div class="pitem" role="button" tabindex="0" data-qv="${p.id}"><div class="crop" style="${cropStyle(p)}"></div><div class="nm">${p.name}<small class="price">${fmt(p.price)}</small></div><button class="add" data-add="${p.id}">Add</button></div>`).join('')}</div>`;
+ $('#rooms').appendChild(el);roomEls[k]=el;});
+const hs=P.map(p=>{const b=document.createElement('button');b.className='hs';b.dataset.qv=p.id;b.setAttribute('aria-label',p.name+', '+fmt(p.price));b.tabIndex=-1;
+ b.innerHTML=`<span class="dot"></span><span class="tag">${p.name}<b>${fmt(p.price)}</b></span>`;$('#hotspots').appendChild(b);return {p,b}});
+$('#rail').innerHTML=STOPS.map(([n,u])=>`<button data-go="${u}"><span>${n}</span><i></i></button>`).join('');
+const tour=$('#tour');
+const goU=u=>scrollTo({top:tour.offsetTop+u*(tour.offsetHeight-innerHeight)+1,behavior:reduced?'auto':'smooth'});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){e.stopPropagation();add(a.dataset.add);return}
+ const q=e.target.closest('[data-qv]');if(q){qv(q.dataset.qv);return}
+ const g=e.target.closest('[data-go]');if(g){const v=+g.dataset.go;goU(v===1?.2:v)}});
+
+/* Shop grid */
+let fl='all';const chips=[['all','All'],...Object.entries(ROOMS).map(([k,r])=>[k,r.name])];
+function grid(){$('#chips').innerHTML=chips.map(([k,n])=>`<button class="chip${fl===k?' act':''}" data-f="${k}">${n}</button>`).join('');
+ $('#grid').innerHTML=P.filter(p=>fl==='all'||p.room===fl).map(p=>`<article class="card"><button class="ph" data-qv="${p.id}" aria-label="View ${p.name}" style="${cropStyle(p)}"><span class="rm">${ROOMS[p.room].name}</span></button><div class="meta"><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span></div><div class="mono">${p.dims}</div><button class="addfull" data-add="${p.id}">Add to cart</button></article>`).join('')}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fl=b.dataset.f;grid()}};grid();renderCart();
+
+/* ---------- 360 viewer ---------- */
+const canvas=$('#gl'), stage=$('#stage');
+let renderer; try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true}); }catch(e){ $('#load').textContent='Your browser could not open the 360° view. You can still shop every piece below.'; return; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(74,1,.1,200);
+const loader=new THREE.TextureLoader(), tex={};
+let pending=Object.keys(PANO).length;
+Object.entries(PANO).forEach(([k,url])=>{ tex[k]=loader.load(url,t=>{ t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); t.needsUpdate=true; if(--pending===0){ const l=$('#load'); l.style.opacity=0; setTimeout(()=>l.hidden=true,700);} }); });
+const geo=new THREE.SphereGeometry(50,96,64); geo.scale(-1,1,1);
+const shots=SHOTS.map((s,i)=>{ const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex[s.room],transparent:true,depthTest:false,depthWrite:false})); m.renderOrder=i; m.visible=false; scene.add(m); return {s,m}; });
+// direction for a point of the panorama: u across, v down
+const dir=(u,v,out=new THREE.Vector3())=>{ const ph=u*2*Math.PI, th=v*Math.PI; return out.set(Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th)); };
+let W=0,H=0;
+function resize(){ W=stage.clientWidth; H=stage.clientHeight; renderer.setSize(W,H,false); camera.aspect=W/H; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+
+// drag to look around (horizontal on touch, both on mouse)
+let offU=0,offV=0,tOffU=0,tOffV=0,drag=null,lastRoom='';
+canvas.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse'}; if(!drag.touch){ try{canvas.setPointerCapture(e.pointerId)}catch(_){} canvas.classList.add('drag'); } });
+addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY;
+  const k=camera.fov/100/W*0.55; tOffU-=dx*k; if(!drag.touch) tOffV=clamp(tOffV-dy*k*1.4,-.25,.25); $('#hint').style.opacity=0; });
+addEventListener('pointerup',()=>{ drag=null; canvas.classList.remove('drag'); }); addEventListener('pointercancel',()=>{ drag=null; canvas.classList.remove('drag'); });
+
+let U=0; const look=new THREE.Vector3(), tmp=new THREE.Vector3(); let hintShown=false;
+function frame(){
+  const r=tour.getBoundingClientRect(); const target=clamp(-r.top/(r.height-innerHeight)); U+=(target-U)*(reduced?1:.085); const u=U;
+  const visible=r.bottom>0;
+  // which room are we in (resets the drag offset when it changes)
+  let roomNow=null; for(const [k,[a,b]] of Object.entries(ROOMWIN)) if(u>a-.05&&u<b+.05) roomNow=k;
+  if(roomNow!==lastRoom){ lastRoom=roomNow; tOffU=0; tOffV=0; }
+  offU+=(tOffU-offU)*.15; offV+=(tOffV-offV)*.15;
+  let top=null;
+  shots.forEach(({s,m},i)=>{ const k=s.k,a=k[0][0],b=k[k.length-1][0];
+    const fin=i===0?1:sm(clamp((u-a)/.022)), fout=i===shots.length-1?1:1-sm(clamp((u-(b-.022))/.022));
+    const op=(u<a&&i>0)||(u>b&&i<shots.length-1)?0:fin*fout; m.visible=op>0.001; m.material.opacity=op; if(op>0.001) top={s,op}; });
+  if(top){ let [lu,lv,fov]=cam(top.s,u); if(camera.aspect<.8) fov=Math.min(118,fov*1.18);
+    dir(lu+offU,clamp(lv+offV,.08,.92),look); camera.lookAt(look); camera.fov=fov; camera.updateProjectionMatrix();
+    canvas.style.filter=(!reduced&&fov<46)?`blur(${((46-fov)/4).toFixed(1)}px)`:'none'; }
+  if(visible) renderer.render(scene,camera);
+  // overlays
+  const h=1-clamp((u-.025)/.035); $('#hero').style.opacity=h; $('#hero').style.pointerEvents=h>.5?'auto':'none';
+  const f=clamp((u-.955)/.03); $('#finale').style.opacity=f; $('#finale').classList.toggle('on',f>.5);
+  let active=null; for(const [k,[a,b]] of Object.entries(ROOMWIN)){ const w=clamp(Math.min((u-a)/.02,(b-u)/.02)); const el=roomEls[k]; el.style.opacity=w; el.style.transform=`translateY(${(1-w)*16}px)`; el.classList.toggle('on',w>.5); if(w>.5) active=k; }
+  if(active&&!hintShown){ hintShown=true; const hn=$('#hint'); hn.style.opacity=1; setTimeout(()=>hn.style.opacity=0,4500); }
+  hs.forEach(({p,b})=>{ let on=false; if(active===p.room&&top&&top.s.room===p.room&&top.op>.97){ tmp.copy(dir(p.u,p.v)).multiplyScalar(40).project(camera);
+      if(tmp.z<1){ const x=(tmp.x*.5+.5)*W, y=(-tmp.y*.5+.5)*H; const pr=roomEls[p.room].getBoundingClientRect(); const under=x>pr.left-14&&x<pr.right+14&&y>pr.top-14&&y<pr.bottom+14;
+        on=!under&&x>20&&x<W-150&&y>70&&y<H-30; if(on) b.style.transform=`translate(${x-9}px,${y-9}px)`; } }
+    b.style.opacity=on?1:0; b.classList.toggle('on',on); b.tabIndex=on?0:-1; });
+  $('#progress').style.width=target*100+'%';
+  let ai=0; STOPS.forEach(([,su],i)=>{ if(u>=su-.1) ai=i; }); document.querySelectorAll('#rail button').forEach((bt,i)=>bt.classList.toggle('act',i===ai));
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
