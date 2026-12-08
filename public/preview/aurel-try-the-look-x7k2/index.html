@@ -121,13 +121,14 @@ footer{padding:22px max(4vw,20px);font-size:13px;color:var(--mute);display:flex;
 @media(max-width:1100px){.info{width:auto;right:auto}.info p{display:none}.hint{display:none}.rail{left:auto;right:max(4vw,20px);transform:none}}
 @media(max-width:760px){
  header{top:10px;left:10px;right:10px;padding-left:18px}header nav{display:none}
- .head{top:82px;left:20px}.head small{display:none}.head h1{font-size:44px}
- .tabs{top:auto;bottom:206px;left:50%;right:auto;transform:translateX(-50%)}
+ .head{top:84px;left:16px;right:16px;text-align:center}.head small{display:none}.head h1{font-size:clamp(34px,10.5vw,46px);white-space:nowrap}.head h1 br{display:none}
+ .tabs{top:auto;bottom:192px;left:50%;right:auto;transform:translateX(-50%)}
  .seg button{padding:0 12px;font-size:13px}.gear{width:46px;height:46px}
  .ghost{top:24%}
- .info{left:20px;right:20px;bottom:24px;width:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 12px}
- .info .no{grid-column:1}.info h2{grid-column:1;font-size:28px}.info .shop{grid-column:2;grid-row:1/span 2;height:48px;padding:0 6px 0 18px;gap:10px;font-size:14px}
- .rail{left:20px;right:20px;bottom:104px;transform:none;justify-content:space-between;padding:6px}
+ .info{left:20px;right:20px;bottom:20px;width:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 48px;align-items:center;gap:8px 12px}
+ .info h2{grid-column:1/span 2;grid-row:1;margin:0;font-size:28px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .info .no{grid-column:1;grid-row:2}.info .shop{grid-column:2;grid-row:2;height:48px;padding:0 6px 0 18px;gap:10px;font-size:14px}
+ .rail{left:20px;right:20px;bottom:120px;transform:none;justify-content:space-between;padding:6px}
  .thumbs{gap:4px}.thumbs button{width:36px;height:48px;border-radius:10px}
  .arw{width:40px;height:40px}
  .sheet{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:min(84svh,720px);transform:translateY(110%)}
@@ -146,7 +147,7 @@ footer{padding:22px max(4vw,20px);font-size:13px;color:var(--mute);display:flex;
  <div class="ghost" id="ghost" aria-hidden="true"></div>
  <header><span class="logo">AUREL</span><nav><a href="#" class="on">Runway</a><a href="#">Drop 07</a><a href="#">Dresses</a><a href="#">Archive</a></nav><span class="sp"></span>
   <button class="bagb" id="bagB" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Bag<span class="bagn" id="bagN">0</span></button></header>
- <div class="head"><small>Drop 07 · six looks</small><h1>Try the<br><i>look</i></h1></div>
+ <div class="head"><small>Drop 07 · six looks</small><h1>Try the <br><i>look</i></h1></div>
  <div class="tabs"><div class="seg" role="group" aria-label="Runway style" id="seg"><span class="ind" id="ind"></span></div>
   <button class="gear" id="gear" aria-label="Runway settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
  <div class="stage" id="stage"></div>
@@ -215,8 +216,8 @@ function place(st,r,W,H){
 }
 /* sizes are measured only on resize; per frame we only write what changed */
 let W=0,H=0,LH=0,dirty=true,lt=0;
-function measure(){const RH=run.clientHeight;run.style.setProperty("--fl",Math.round(RH*(mob()?.3:.2))+"px");
- W=stage.clientWidth;H=stage.clientHeight;LH=Math.min(H*(mob()?.78:.86),W*(mob()?1.2:.95)/.5625);stage.style.setProperty("--h",LH+"px");dirty=true}
+function measure(){const RH=run.clientHeight,tb=$(".tabs");run.style.setProperty("--fl",Math.round(mob()?Math.max(RH*.26,RH-tb.offsetTop+6):RH*.2)+"px");
+ W=stage.clientWidth;H=stage.clientHeight;LH=Math.min(H*(mob()?.78:.86),W*(mob()?1.2:.95)/.5625,mob()?H-118:1e9);stage.style.setProperty("--h",LH+"px");dirty=true}
 const LS=LK.map(()=>({t:"",o:-1,z:-1,v:null,f:null}));
 function frame(now){
  const dt=lt?Math.min(64,now-lt):16.7;lt=now;
