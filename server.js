@@ -70,6 +70,7 @@ http.createServer((req, res) => {
     if (MEDIA.has(ext)) {
       const total = st.size, m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ""));
       const base = { "Content-Type": MIME[ext], "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=604800" };
+      if (p.startsWith("/preview/")) base["X-Robots-Tag"] = "noindex, nofollow, noarchive";
       if (!m) { res.writeHead(200, { ...base, "Content-Length": total }); if (req.method === "HEAD") return res.end(); return fs.createReadStream(file).pipe(res); }
       let start = m[1] === "" ? total - Number(m[2]) : Number(m[1]);
       let end = m[1] !== "" && m[2] !== "" ? Math.min(Number(m[2]), total - 1) : total - 1;
@@ -87,6 +88,7 @@ http.createServer((req, res) => {
         "Cache-Control": ext === ".html" ? "no-cache" : immutable ? "public, max-age=31536000, immutable" : "public, max-age=604800, stale-while-revalidate=86400",
         "Content-Length": body.length };
       if (enc) headers["Content-Encoding"] = enc;
+      if (p.startsWith("/preview/")) headers["X-Robots-Tag"] = "noindex, nofollow, noarchive";
       res.writeHead(200, headers); res.end(req.method === "HEAD" ? undefined : body);
     };
     const hit = cache.get(file);
