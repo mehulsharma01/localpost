@@ -59,9 +59,10 @@ header .sp{flex:1}
 .pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;opacity:0;transform:scale(.3);transition:opacity .3s,transform .45s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
 .lk.faces .pin{opacity:1;transform:none;pointer-events:auto}
 .lk.faces .pin:nth-of-type(2){transition-delay:.06s}.lk.faces .pin:nth-of-type(3){transition-delay:.12s}.lk.faces .pin:nth-of-type(4){transition-delay:.18s}.lk.faces .pin:nth-of-type(5){transition-delay:.24s}
-.pin i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.25);animation:ping 2.4s infinite}
+.pin i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.25);position:relative}
+.pin i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:ping 2.4s infinite;will-change:transform,opacity}
 .pin[aria-expanded=true] i{background:var(--ink);box-shadow:0 0 0 5px rgba(255,255,255,.9)}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7),0 2px 8px rgba(0,0,0,.25)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0),0 2px 8px rgba(0,0,0,.25)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 2px 8px rgba(0,0,0,.25)}}
+@keyframes ping{0%{transform:scale(1);opacity:.9}70%{transform:scale(2.6);opacity:0}100%{transform:scale(2.6);opacity:0}}
 .tip{position:absolute;z-index:800;width:230px;padding:14px;border-radius:18px;background:rgba(252,252,251,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(17,17,16,.16);display:grid;gap:4px;animation:tipin .3s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes tipin{from{opacity:0;transform:translateY(6px) scale(.96)}}
 .tip b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.05}
@@ -131,7 +132,14 @@ footer{padding:22px max(4vw,20px);font-size:13px;color:var(--mute);display:flex;
  .arw{width:40px;height:40px}
  .sheet{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:min(84svh,720px);transform:translateY(110%)}
 }
-@media(prefers-reduced-motion:reduce){.pin i,.hint i{animation:none}.ghost,.sheet,.seg .ind{transition:none}}
+@media(prefers-reduced-motion:reduce){.pin i::after,.hint i{animation:none}.ghost,.sheet,.seg .ind{transition:none}}
+
+/* phones: no live blur, no live reflection; frosted panels become near-solid glass */
+@media(max-width:760px),(hover:none){
+ header,.seg,.gear,.rail,.tip{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(247,246,244,.93)}
+ .scrim{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(17,17,16,.36)}
+ .lk .mv{-webkit-box-reflect:none}
+}
 </style></head><body>
 <section class="run" id="run" aria-label="Try the look runway">
  <div class="floor"></div><div class="spot"></div>
@@ -183,13 +191,13 @@ const save=()=>{try{localStorage.setItem("aurel_runway",JSON.stringify(cfg))}cat
 const mob=()=>innerWidth<=760,style=()=>mob()?cfg.mob:cfg.desk,money=n=>"$"+n.toLocaleString("en-US");
 let pos=0,target=0,drag=null,justDragged=false,bag=0,tipOpen=null,hover=false,phase="rest",restT=0,cur=-1;
 const sel={};LOOKS.forEach((l,i)=>l.items.forEach((it,j)=>{if(it[4])sel[i+"-"+j]="S"}));
-stage.innerHTML=LOOKS.map((l,i)=>`<div class="lk" data-i="${i}"><div class="mv"><img src="video/v${l.v}.jpg" alt="${l.n}, look ${i+1}"><video muted playsinline preload="auto" src="video/v${l.v}.mp4"></video></div>
+stage.innerHTML=LOOKS.map((l,i)=>`<div class="lk" data-i="${i}"><div class="mv"><img src="video/v${l.v}.jpg" alt="${l.n}, look ${i+1}"><video muted playsinline preload="${i<2||i===N-1?"auto":"none"}" src="video/v${l.v}.mp4"></video></div>
  ${l.items.map((it,j)=>`<button class="pin" style="left:${it[2]}%;top:${it[3]}%" data-j="${j}" aria-label="${it[0]}, ${money(it[1])}" aria-expanded="false"><i></i></button>`).join("")}</div>`).join("");
 const LK=[...stage.querySelectorAll(".lk")],VID=LK.map(e=>e.querySelector("video"));
 VID.forEach((v,i)=>{v.muted=true;v.addEventListener("playing",()=>LK[i].classList.add("playing"));v.addEventListener("ended",()=>{if(i===cur)rest()})});
 $("#thumbs").innerHTML=LOOKS.map((l,i)=>`<button style="background-image:url(video/v${l.v}.jpg)" aria-label="Look ${i+1}: ${l.n}" data-i="${i}"></button>`).join("");
 const opts=STY.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");$("#sDesk").innerHTML=opts;$("#sMob").innerHTML=opts;
-function syncUI(){
+function syncUI(){dirty=true;
  const seg=$("#seg");seg.querySelectorAll("button").forEach(b=>b.remove());
  seg.insertAdjacentHTML("beforeend",STY.map(([k,l])=>`<button data-s="${k}" aria-pressed="${style()===k}">${l}</button>`).join(""));
  const on=seg.querySelector("[aria-pressed=true]");if(on){$("#ind").style.left=on.offsetLeft+"px";$("#ind").style.width=on.offsetWidth+"px"}
@@ -205,20 +213,31 @@ function place(st,r,W,H){
  r=wrap(r,-N/2);const ar=Math.abs(r),gap=mob()?W*.46:Math.min(W*.16,250);
  return{x:r*gap,y:0,s:.7+.3*Math.max(0,1-ar),o:Math.max(0,1-ar*.15),z:100-Math.round(ar*10)}
 }
-function frame(){
- if(!drag)pos+=(target-pos)*.12;if(Math.abs(target-pos)<.001)pos=target;
- const RH=run.clientHeight,fl=Math.round(RH*(mob()?.3:.2));run.style.setProperty("--fl",fl+"px");
- const W=stage.clientWidth,H=stage.clientHeight,st=style(),h=Math.min(H*(mob()?.78:.86),W*(mob()?1.2:.95)/.5625);
- stage.style.setProperty("--h",h+"px");
- LK.forEach((e,i)=>{const p=place(st,i-pos,W,h);e.style.transform=`translate(${p.x}px,${p.y}px) scale(${p.s})`;e.style.opacity=p.o;e.style.zIndex=p.z;e.style.pointerEvents=p.o<.05?"none":"";
-  e.classList.toggle("faces",i===cur&&phase==="rest"&&Math.abs(target-pos)<.02)});
+/* sizes are measured only on resize; per frame we only write what changed */
+let W=0,H=0,LH=0,dirty=true,lt=0;
+function measure(){const RH=run.clientHeight;run.style.setProperty("--fl",Math.round(RH*(mob()?.3:.2))+"px");
+ W=stage.clientWidth;H=stage.clientHeight;LH=Math.min(H*(mob()?.78:.86),W*(mob()?1.2:.95)/.5625);stage.style.setProperty("--h",LH+"px");dirty=true}
+const LS=LK.map(()=>({t:"",o:-1,z:-1,v:null,f:null}));
+function frame(now){
+ const dt=lt?Math.min(64,now-lt):16.7;lt=now;
+ if(!drag&&pos!==target){pos+=(target-pos)*(1-Math.pow(.88,dt/16.667));if(Math.abs(target-pos)<.001)pos=target;dirty=true}
+ if(drag)dirty=true;
+ if(dirty){dirty=false;const st=style();
+  LK.forEach((e,i)=>{const p=place(st,i-pos,W,LH),L=LS[i],o=Math.round(p.o*100)/100,vis=o>.01;
+   if(vis!==L.v){e.style.visibility=vis?"":"hidden";e.style.pointerEvents=o<.05?"none":"";L.v=vis}
+   if(!vis)return;
+   const t=`translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) scale(${p.s.toFixed(3)})`;if(t!==L.t){e.style.transform=t;L.t=t}
+   if(o!==L.o){e.style.opacity=o;e.style.pointerEvents=o<.05?"none":"";L.o=o}
+   if(p.z!==L.z){e.style.zIndex=p.z;L.z=p.z}})}
+ const settled=Math.abs(target-pos)<.02;
+ LK.forEach((e,i)=>{const f=i===cur&&phase==="rest"&&settled;if(f!==LS[i].f){e.classList.toggle("faces",f);LS[i].f=f}});
  const a=act();if(a!==cur&&Math.abs(target-pos)<.35)select(a);
  if(cur>=0&&phase==="rest"&&!RM&&!hover&&!tipOpen&&!document.querySelector(".sheet.on")&&performance.now()-restT>+cfg.rest)turn();
  requestAnimationFrame(frame);
 }
 const act=()=>((Math.round(target)%N)+N)%N;
 /* only the selected look moves: it turns once, faces you with its pins, then turns again */
-function select(i){VID.forEach((v,k)=>{if(k!==i){v.pause();try{v.currentTime=0}catch(e){}LK[k].classList.remove("playing")}});cur=i;closeTip();if(RM)rest();else turn()}
+function select(i){[i-1,i,i+1].forEach(k=>{const v=VID[(k+N)%N];if(v&&v.preload!=="auto")v.preload="auto"});VID.forEach((v,k)=>{if(k!==i){v.pause();try{v.currentTime=0}catch(e){}LK[k].classList.remove("playing")}});cur=i;closeTip();if(RM)rest();else turn()}
 function turn(){const v=VID[cur];if(!v)return;phase="turn";closeTip();try{v.currentTime=0}catch(e){}v.play().catch(()=>rest());hint()}
 function rest(){const v=VID[cur];phase="rest";restT=performance.now();if(v){v.pause();try{v.currentTime=0}catch(e){}}hint()}
 function hint(){$("#hint").classList.toggle("on",phase==="turn");$("#hintT").textContent=phase==="turn"?"Turning · tap her to shop":"Tap a pin to shop"}
@@ -267,9 +286,10 @@ let lastF;function openS(id){lastF=document.activeElement;if(id==="#drawer")fill
 function closeAll(){document.querySelectorAll(".sheet.on").forEach(s=>{s.classList.remove("on");s.setAttribute("aria-hidden","true")});$("#scrim").classList.remove("on");lastF?.focus?.()}
 $("#shopB").onclick=()=>openS("#drawer");$("#gear").onclick=()=>openS("#settings");$("#bagB").onclick=()=>toast(bag?`${bag} piece${bag>1?"s":""} in your bag`:"Your bag is empty");$("#scrim").onclick=closeAll;
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);
-let wasMob=mob();addEventListener("resize",()=>{if(mob()!==wasMob)wasMob=mob();syncUI()});
+let wasMob=mob();addEventListener("resize",()=>{if(mob()!==wasMob)wasMob=mob();measure();syncUI()});
+if(window.ResizeObserver)new ResizeObserver(()=>measure()).observe(run);
 document.fonts?.ready.then(syncUI);
-syncUI();showNow();hint();requestAnimationFrame(frame);
+measure();syncUI();showNow();hint();requestAnimationFrame(frame);
 }
 </script>
 </body></html>
