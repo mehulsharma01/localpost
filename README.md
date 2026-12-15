@@ -28,6 +28,17 @@ No dependencies to install for the site.
 | `LOCALPOST_DATA_DIR=/data` | Where leads are saved. **Attach a Railway volume at `/data`**, or leads are lost on every deploy |
 | `LOCALPOST_WEBHOOK_URL` | Optional. Each new lead is POSTed here (e.g. a Zapier hook to your phone) |
 
+## Ads dashboard (private, noindex)
+
+`/preview/ads-dashboard-593bbf/` shows live Meta Ads results with filters (date, level, breakdown, daily/weekly/monthly, campaigns, CSV). The server calls the Meta API in `ads.js`; the token never reaches the browser. Set these in Hostinger's environment variables, never in the repo:
+
+| Variable | What it does |
+|---|---|
+| `META_ADS_TOKEN` | Meta token, ideally a System User token with only `ads_read` |
+| `ADS_DASHBOARD_PASSWORD` | Password asked on the dashboard page (required) |
+| `META_ADS_ACCOUNT` | Optional, default `act_830869314721904` |
+| `ADS_CACHE_MINUTES` | Optional, default 15 |
+
 **Never commit leads or secrets.** This repo is public. `data/` and `.env` are git-ignored.
 
 ## Tracking ads

@@ -3,6 +3,7 @@
  *   GET  /                        landing page + quiz (public/index.html)
  *   POST /api/localpost/lead      save quiz answers
  *   GET  /api/localpost/leads     list leads (needs LOCALPOST_ADMIN_TOKEN)
+ *   POST /api/ads/*               ads dashboard data (see ads.js)
  * Zero dependencies. Binds 0.0.0.0 on $PORT (Railway).
  */
 const http = require("http");
@@ -10,6 +11,7 @@ const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 const api = require("./api");
+const ads = require("./ads");
 
 /* Speed: minify inline CSS/JS in HTML (safe, comment/whitespace only) and gzip/brotli text files.
    Results are cached in memory and rebuilt when a file changes. */
@@ -56,6 +58,7 @@ http.createServer((req, res) => {
   const raw = req.url || "/", q = raw.indexOf("?");
   const url = q >= 0 ? raw.slice(0, q) : raw, query = new URLSearchParams(q >= 0 ? raw.slice(q) : "");
   if (url.startsWith("/api/localpost/") && api.handle(req, res, url, query)) return;
+  if (url.startsWith("/api/ads/") && ads.handle(req, res, url)) return;
   if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405).end(); return; }
   let p;
   try { p = decodeURIComponent(url); } catch { res.writeHead(400).end("Bad request"); return; }

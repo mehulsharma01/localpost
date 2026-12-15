@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Glimsera ads analytics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="dashboard.css?v=1">
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#eef7fa;padding:24px 12px}
+.gate{max-width:380px;margin:12vh auto;background:#dff1f7;color:#06222e;padding:28px;border-radius:18px;font:16px/1.5 Inter,sans-serif}
+.gate h1{font:500 28px/1.1 "Space Grotesk",sans-serif;margin:0 0 12px}
+.gate input{width:100%;font:16px Inter,sans-serif;padding:10px;min-height:44px;border:1px solid #b9dbe6;border-radius:8px;margin:8px 0 14px;box-sizing:border-box}
+.gate button{width:100%;min-height:44px;border:0;border-radius:8px;background:#06222e;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.gate p{color:#a0003a;margin:0 0 12px;min-height:1em}
+.gad-out{display:block;max-width:1240px;margin:10px auto 0;text-align:right}
+.gad-out button{background:none;border:0;color:#3d5a66;font:13px Inter,sans-serif;cursor:pointer;text-decoration:underline;min-height:44px}
+</style>
+</head>
+<body>
+<form class="gate" id="gad-gate" hidden>
+  <h1>Glimsera ads analytics</h1>
+  <label for="gad-pass">Password</label>
+  <input id="gad-pass" type="password" autocomplete="current-password">
+  <p id="gad-gate-msg" role="alert"></p>
+  <button type="submit">Open dashboard</button>
+</form>
+<div class="gad" id="gad" hidden>
+	<div class="gad-head">
+		<h2>Glimsera ads analytics</h2>
+		<span class="gad-meta" id="gad-meta">Loading…</span>
+	</div>
+
+	<form class="gad-filters" id="gad-form">
+		<label>Date range
+			<select name="preset" id="gad-preset">
+				<option value="today">Today</option>
+				<option value="yesterday">Yesterday</option>
+				<option value="last_7d">Last 7 days</option>
+				<option value="last_14d">Last 14 days</option>
+				<option value="last_30d" selected>Last 30 days</option>
+				<option value="last_90d">Last 90 days</option>
+				<option value="this_month">This month</option>
+				<option value="last_month">Last month</option>
+				<option value="this_year">This year</option>
+				<option value="maximum">All time</option>
+				<option value="custom">Custom…</option>
+			</select>
+		</label>
+		<label class="gad-custom" hidden>From <input type="date" name="since"></label>
+		<label class="gad-custom" hidden>To <input type="date" name="until"></label>
+		<label>Level
+			<select name="level">
+				<option value="account">Account</option>
+				<option value="campaign" selected>Campaign</option>
+				<option value="adset">Ad set</option>
+				<option value="ad">Ad</option>
+			</select>
+		</label>
+		<label>Breakdown
+			<select name="breakdown">
+				<option value="">None</option>
+				<option value="age">Age</option>
+				<option value="gender">Gender</option>
+				<option value="age,gender">Age and gender</option>
+				<option value="publisher_platform">Platform</option>
+				<option value="placement">Placement</option>
+				<option value="device_platform">Device</option>
+				<option value="country">Country</option>
+				<option value="region">Region</option>
+			</select>
+		</label>
+		<label>Time
+			<select name="increment">
+				<option value="">Total</option>
+				<option value="1">Daily</option>
+				<option value="7">Weekly</option>
+				<option value="monthly">Monthly</option>
+			</select>
+		</label>
+		<label class="gad-camps">Campaigns <small>(none selected = all)</small>
+			<select name="campaigns" id="gad-camps" multiple size="3"></select>
+		</label>
+		<div class="gad-btns">
+			<button type="submit" class="gad-primary">Apply</button>
+			<button type="button" id="gad-csv">Export CSV</button>
+			<button type="button" id="gad-refresh" hidden>Refresh from Meta</button>
+		</div>
+	</form>
+
+	<div class="gad-error" id="gad-error" hidden></div>
+	<div class="gad-kpis" id="gad-kpis"></div>
+	<div class="gad-chart"><canvas id="gad-canvas" height="320"></canvas></div>
+	<div class="gad-scroll"><table class="gad-table" id="gad-table"></table></div>
+	<p class="gad-note">Data: Meta Marketing API Insights. Reach is unique within each row, so it is not added up across rows.</p>
+</div>
+<div class="gad-out"><button type="button" id="gad-logout">Log out</button></div>
+<script>window.GLIMSERA_ADS = { isAdmin: true };</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="dashboard.js?v=1"></script>
+</body>
+</html>
