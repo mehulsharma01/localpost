@@ -4,3 +4,6 @@ node_modules/
 data/
 pipeline/out/
 .DS_Store
+
+# Outreach: prospect lists, send log, mailbox password. Never commit.
+outreach/private/

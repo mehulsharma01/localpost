@@ -9,12 +9,14 @@
 ## Read first
 - `docs/SYSTEM.md`: what, who, problem, positioning, offer, process, funnel, numbers.
 - `docs/LAUNCH.md`: the 14-day plan and outreach scripts.
+- `docs/OUTREACH.md`: cold email to US and UK cleaners from studio@glimsera.com: who, the 3 emails, the law (UK: Ltd companies only), volumes.
 - `docs/PROMPTING.md`: the locked 6-pillar image prompt format (Nano Banana Pro, 2k) and the story-content direction for model photos.
 
 ## Layout
 - `public/index.html`: the landing page, quiz and results screen, all in one file. Set `CONFIG` at the top of its script.
 - `server.js` + `api.js`: zero-dependency server and lead API. Leads are stored in `$LOCALPOST_DATA_DIR`.
 - `pipeline/`: Google Maps link to 3 post images (Apify + Playwright).
+- `outreach/`: zero-dependency cold email sender (Hostinger SMTP/IMAP), templates and signature. Prospect lists and the mailbox password live in `outreach/private/` (gitignored).
 
 ## Rules
 - This repo is **public**. Never commit leads, tokens or customer data.
