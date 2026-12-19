@@ -16,6 +16,11 @@
 - `server.js` + `api.js`: zero-dependency server and lead API. Leads are stored in `$LOCALPOST_DATA_DIR`.
 - `pipeline/`: Google Maps link to 3 post images (Apify + Playwright).
 
+## Ads by Mayur videos (separate brand, not LocalPost, not Glimsera)
+- When asked to "create a video for ads by Mayur", or any reel that shows Meta ads or teaches ad-making for that account, use **only** the house style in `adsbymayur/README.md`: its tokens, fonts, frame templates (`adsbymayur/templates/`), motion, voice pace and soft sound effects (`adsbymayur/engine/`).
+- Never use this style for Glimsera or LocalPost work, and never use another style for ads by Mayur.
+- Always send snapshots for approval before rendering the video. No name or handle in the video. Real ads and real numbers only. No paid AI generation without approval.
+
 ## Rules
 - This repo is **public**. Never commit leads, tokens or customer data.
 - Never promise bookings, growth or "viral".

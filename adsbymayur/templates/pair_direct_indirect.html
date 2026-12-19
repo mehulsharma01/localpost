@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:#0E120D;color:#F1F6EC;font-family:"Plus Jakarta Sans",sans-serif;position:relative;-webkit-font-smoothing:antialiased}
+.bg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(60px) brightness(.35) saturate(1.2)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(14,18,13,0) 0%,rgba(14,18,13,.75) 75%)}
+.mono{font-family:"JetBrains Mono",monospace}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.lime{color:#B6F07A}
+.row{position:absolute;top:110px;left:80px;right:80px;display:flex;align-items:center;gap:20px}
+.rk{width:92px;height:92px;border-radius:50%;background:#B6F07A;color:#0E120D;display:grid;place-items:center;font-weight:800;font-size:38px}
+.brand{font-weight:700;font-size:34px;letter-spacing:3px;text-transform:uppercase}
+.live{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;letter-spacing:3px;color:#B6F07A;
+  border:2px solid rgba(182,240,122,.4);padding:10px 20px;border-radius:999px}
+.live i{width:14px;height:14px;border-radius:50%;background:#B6F07A;box-shadow:0 0 0 6px rgba(182,240,122,.2)}
+.h{position:absolute;top:240px;left:80px;right:80px;font-weight:800;font-size:92px;letter-spacing:-4px;line-height:1}
+.ad{position:absolute;top:400px;left:50%;width:560px;height:996px;transform:translateX(-50%);border-radius:36px;overflow:hidden;
+  box-shadow:0 50px 120px -30px rgba(0,0,0,.9),0 0 0 2px rgba(255,255,255,.08)}
+.ad img{width:100%;height:100%;object-fit:cover;display:block}
+.ad .pl{position:absolute;inset:0;display:grid;place-items:center}
+.ad .pl i{width:110px;height:110px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center}
+.ad .pl i:after{content:"";border-left:38px solid #fff;border-top:24px solid transparent;border-bottom:24px solid transparent;margin-left:10px}
+.ad .id{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:20px;color:#ddd}
+.big{position:absolute;top:1440px;left:80px;right:80px;display:flex;align-items:flex-end;gap:24px}
+.big b{font-weight:800;font-size:190px;letter-spacing:-9px;line-height:.8;color:#B6F07A}
+.big span{font-size:34px;font-weight:600;line-height:1.2;padding-bottom:10px}
+.tl{position:absolute;top:1680px;left:80px;right:80px}
+.track{position:relative;height:22px;border-radius:22px;background:rgba(255,255,255,.1)}
+.fill{position:absolute;top:0;bottom:0;right:0;border-radius:22px;background:#B6F07A;box-shadow:0 0 30px rgba(182,240,122,.5)}
+.ticks{display:flex;justify-content:space-between;margin-top:16px;font-size:22px;color:#8F9A88}
+.src{position:absolute;bottom:90px;left:80px;font-size:20px;color:#6B7368}
+
+.tag{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:26px;letter-spacing:3px;padding:12px 22px 12px 16px;border-radius:999px;white-space:nowrap}
+.tag small{font-weight:600;letter-spacing:2px;opacity:.75;font-size:23px}
+.tag svg{width:30px;height:30px;flex:none}
+.tag.d{background:#F1F6EC;color:#0E120D}.tag.i{background:#B6F07A;color:#0E120D}
+.card{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 2px rgba(255,255,255,.08)}
+.card>img{width:100%;height:100%;object-fit:cover;display:block}
+.pp{position:absolute;bottom:18px;left:18px;display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);color:#fff;font-size:20px;font-weight:800;letter-spacing:2px;padding:9px 14px;border-radius:999px}
+.pp i{width:0;height:0;border-left:14px solid #B6F07A;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.pb{position:absolute;left:18px;right:18px;bottom:6px;height:5px;border-radius:5px;background:rgba(255,255,255,.3)}
+.pb b{position:absolute;left:0;top:0;bottom:0;width:35%;border-radius:5px;background:#fff}
+.num{font-family:"Instrument Serif",serif;font-style:italic;font-size:140px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(241,246,236,.5)}
+.sky{position:absolute;inset:0;background:url(assets/sky.jpg) center/cover}
+.sky:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,90,200,.35) 0%,rgba(20,90,200,0) 40%,rgba(255,255,255,0) 72%,rgba(255,255,255,.75) 100%)}
+</style></head><body><div class="bg" style="background-image:url(assets/ad-1.jpg)"></div><div class="vig"></div>
+<div style="position:absolute;top:150px;left:60px;right:60px;display:flex;align-items:flex-start">
+ <div><div class="live" style="display:inline-flex;margin-bottom:26px"><i></i>SHOES</div>
+ <div style="font-weight:800;font-size:76px;letter-spacing:-3px;line-height:.95;white-space:nowrap">Waterproof <span class="serif lime" style="letter-spacing:-1px">Sneakers</span></div></div>
+ <div class="num" style="margin-left:auto">01</div></div>
+<div style="position:absolute;top:440px;left:60px;right:60px;display:flex;justify-content:space-between"><div style="width:460px"><div style="margin-bottom:22px"><div class="tag d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.6" fill="currentColor"/></svg>DIRECT <small>· BENEFITS</small></div></div><div class="card" style="width:460px;height:818px"><img src="assets/ad-2.jpg"><div class="pp"><span>IMAGE AD</span></div></div>
+<div style="margin-top:24px;font-weight:800;font-size:36px;letter-spacing:-1px">Waterproof sneakers</div><div class="dl" style="margin-top:6px"><b style="font-size:52px;letter-spacing:-2px">171</b> days live</div></div><div style="width:460px"><div style="margin-bottom:22px"><div class="tag i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r="1" fill="currentColor"/><circle cx="12.5" cy="12" r="1" fill="currentColor"/><circle cx="16.5" cy="12" r="1" fill="currentColor"/></svg>INDIRECT <small>· TRAVEL TIP</small></div></div><div class="card" style="width:460px;height:818px"><img src="assets/ad-1.jpg"><div class="pp"><i></i><span>VIDEO</span></div><div class="pb"><b></b></div></div>
+<div style="margin-top:24px;font-weight:800;font-size:36px;letter-spacing:-1px">Waterproof sneakers</div><div class="dl" style="margin-top:6px"><b style="font-size:52px;letter-spacing:-2px">171</b> days live</div></div></div></body></html>
