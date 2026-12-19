@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Pawora | Food worth running for</title>
+<meta name="description" content="Premium chicken and brown rice dog food and hand-finished leather harnesses. Made for dogs who go all in.">
+<meta property="og:title" content="Pawora | Food worth running for">
+<meta property="og:image" content="media/run-to-bowl.jpg">
+<meta name="theme-color" content="#fff8f2">
+<link rel="preload" as="image" href="media/zoomies-poster.jpg">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* VOICE: warm, playful, premium. A dog brand with a pink bag and a leather harness, not a discount pet store.
+   IDEA: the husky's run toward the bag. Everything on the page points at that moment of "all in".
+   PINTEREST CUES (pipeline/pinterest_search.py, Dec 2026): giant wordmark behind the hero dog, bold colour bands per section,
+   blush "ingredients you can see" food pages, cream-and-tan luxury accessory pages with detail callouts.
+   COLOUR: blush from the bag, cocoa from the logo, tan from the harness, cream ground. Husky-eye blue only for small sparks.
+   TYPE: Fraunces display (soft serif like the logo), Plus Jakarta Sans UI, Caveat for handwritten notes. */
+:root{
+  --cream:#fff8f2;--paper:#fbefe6;--blush:#f7d6d4;--blush2:#efbcbc;--rose:#c4697a;--cocoa:#4b2a1f;--cocoa2:#6b3f2e;
+  --tan:#c8773a;--tan2:#e7a46c;--sky:#8fbbe0;--ink:#2a1812;--mute:#7c6158;--line:rgba(75,42,31,.14);
+  --serif:"Fraunces",Georgia,serif;--ui:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;--hand:"Caveat",cursive;
+  --r:28px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--tan);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.serif{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+.hand{font-family:var(--hand);font-weight:700}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s}
+.btn-main{background:var(--cocoa);color:var(--cream);box-shadow:0 10px 24px -10px rgba(75,42,31,.7)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(75,42,31,.75)}
+.btn-main .arr{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blush);color:var(--cocoa);transition:transform .25s var(--ease)}
+.btn-main:hover .arr{transform:translateX(3px) rotate(-10deg)}
+.btn-ghost{border:1.5px solid var(--cocoa);color:var(--cocoa)}
+.btn-ghost:hover{background:var(--cocoa);color:var(--cream)}
+.btn-blush{background:var(--blush);color:var(--cocoa)}
+.btn-blush:hover{transform:translateY(-2px);background:#fff}
+
+/* announcement + header */
+.ann{background:var(--cocoa);color:var(--blush);font-size:13px;font-weight:600;text-align:center;padding:9px 16px;letter-spacing:.01em}
+.ann b{color:#fff}
+header{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(255,248,242,.86);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:28px;color:var(--cocoa2);text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+.links a{text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--tan);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.links a:hover::after{transform:scaleX(1)}
+.bag{position:relative;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:var(--cocoa);color:var(--cream);font-weight:700;font-size:14px}
+.bag svg{width:20px;height:20px}
+.bag .n{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--blush);color:var(--cocoa);font-size:12px}
+.bag.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:28px 0 0;background:radial-gradient(90% 70% at 75% 45%,var(--blush) 0%,rgba(247,214,212,.0) 70%),var(--cream)}
+.giant{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%) translateY(calc(var(--py,0) * 1px));font-family:var(--serif);font-weight:700;font-size:clamp(120px,27vw,420px);line-height:.8;letter-spacing:-.06em;color:var(--blush2);opacity:.55;white-space:nowrap;pointer-events:none;user-select:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;min-height:min(760px,calc(100svh - 110px));padding-bottom:60px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(52px,7.4vw,112px);line-height:.92;letter-spacing:-.045em;margin:18px 0 22px;color:var(--cocoa)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--rose);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.3em;overflow:visible}
+.hero h1 em path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.2s .9s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:30ch;margin:0 0 32px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.price-note{font-size:14px;color:var(--mute)}
+.price-note b{color:var(--ink);font-size:16px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding:0;list-style:none;font-size:14px;font-weight:600;color:var(--cocoa2)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:20px;height:20px;flex:none;color:var(--tan)}
+.stage{position:relative;justify-self:center;width:min(400px,100%)}
+.phone{position:relative;aspect-ratio:9/16;border-radius:36px;overflow:hidden;background:#d9c5bc;box-shadow:0 50px 80px -40px rgba(75,42,31,.6),0 0 0 10px #fff;transform:rotate(2.5deg);transition:transform .6s var(--ease)}
+.stage:hover .phone{transform:rotate(0)}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 18px 40px -18px rgba(75,42,31,.55);font-weight:700;font-size:14px;line-height:1.2;animation:float 6s ease-in-out infinite}
+.sticker small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.sticker .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blush);font-size:19px}
+.s1{left:-70px;top:16%;transform:rotate(-5deg)}
+.s2{right:-56px;top:46%;animation-delay:-2s;transform:rotate(4deg)}
+.s3{left:-40px;bottom:9%;animation-delay:-4s;background:var(--cocoa);color:var(--cream);transform:rotate(-3deg)}
+.s3 .ic{background:var(--tan)}
+.s3 small{color:var(--blush)}
+@keyframes float{50%{translate:0 -10px}}
+.note{position:absolute;right:-30px;top:-34px;font-family:var(--hand);font-size:28px;color:var(--rose);transform:rotate(8deg);line-height:1}
+.note svg{display:block;width:60px;margin:2px 0 0 30px;color:var(--rose)}
+.scroll-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue i{width:2px;height:30px;background:linear-gradient(var(--tan),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marq{background:var(--cocoa);color:var(--blush);overflow:hidden;padding:20px 0;transform:rotate(-1.4deg);margin:-14px -10px 0;position:relative;z-index:3}
+.marq-track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq span{font-family:var(--serif);font-size:clamp(26px,3.4vw,44px);font-weight:500;font-style:italic;white-space:nowrap;padding-right:34px;display:flex;align-items:center;gap:34px}
+.marq span::after{content:"✦";font-style:normal;color:var(--tan2);font-size:.7em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:48px}
+.sec-head h2,.h2{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.4vw,76px);line-height:.96;letter-spacing:-.04em;margin:10px 0 0;color:var(--cocoa)}
+.h2 em,.sec-head h2 em{font-style:italic;font-weight:500;color:var(--rose)}
+.sec-head p{max-width:36ch;color:var(--mute);margin:0}
+
+/* products */
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--paper);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 40px 60px -40px rgba(75,42,31,.5)}
+.card-img{position:relative;aspect-ratio:4/4.2;overflow:hidden;background:var(--blush)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .card-img img{transform:scale(1.05)}
+.tag{position:absolute;top:18px;left:18px;padding:8px 14px;border-radius:99px;background:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cocoa)}
+.tag.hot{background:var(--rose);color:#fff}
+.card-body{padding:26px 28px 28px;display:grid;gap:16px}
+.card-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.card h3{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:-.03em;margin:0;line-height:1;color:var(--cocoa)}
+.card .sub{margin:6px 0 0;color:var(--mute);font-size:15px}
+.price{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--cocoa);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);font-weight:700;font-size:14px;transition:all .2s}
+.chip:hover{border-color:var(--cocoa)}
+.chip[aria-pressed=true]{background:var(--cocoa);border-color:var(--cocoa);color:var(--cream)}
+.add{width:100%}
+.perks{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--cocoa2);margin:0;padding:0;list-style:none}
+.perks li::before{content:"✓ ";color:var(--tan)}
+
+/* why (pink band) */
+.why{background:var(--blush);overflow:hidden}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.why-pic{position:sticky;top:110px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 70px -40px rgba(75,42,31,.6)}
+.why-pic img{width:100%;height:100%;object-fit:cover}
+.why-pic .badge{position:absolute;right:18px;bottom:18px}
+.pillars{display:grid;gap:18px;margin-top:40px}
+.pillar{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start;padding:26px;border-radius:24px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(6px)}
+.pillar .num{display:grid;place-items:center;width:72px;height:72px;border-radius:22px;background:var(--cocoa);color:var(--blush);font-size:30px}
+.pillar h3{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.03em;margin:4px 0 6px;color:var(--cocoa)}
+.pillar p{margin:0;color:var(--cocoa2)}
+.badge{width:132px;height:132px;border-radius:50%;background:var(--cocoa);color:var(--blush);display:grid;place-items:center;position:relative}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.badge b{font-size:34px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* details */
+.details{background:var(--cream)}
+.det-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
+.det-pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.det-pic img{width:100%;height:100%;object-fit:cover}
+.hot-dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--cocoa);font-weight:800;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.hot-dot::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #fff;animation:ping 2s infinite}
+.hot-dot[aria-expanded=true],.hot-dot:hover{transform:scale(1.15);background:var(--tan);color:#fff}
+@keyframes ping{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.det-list{display:grid;gap:4px;margin:34px 0 36px;padding:0;list-style:none;counter-reset:d}
+.det-list li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line);cursor:pointer;transition:opacity .3s}
+.det-list li:last-child{border-bottom:1px solid var(--line)}
+.det-list li .k{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--tan)}
+.det-list h3{margin:0 0 4px;font-size:19px;color:var(--cocoa)}
+.det-list p{margin:0;color:var(--mute);font-size:15px}
+.det-list.focus li{opacity:.4}.det-list.focus li.on{opacity:1}
+
+/* kit (dark band) */
+.kit{background:var(--cocoa);color:var(--cream);overflow:hidden}
+.kit .h2{color:var(--cream)}.kit .h2 em{color:var(--blush2)}
+.kit .eyebrow{color:var(--tan2)}
+.kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.collage{position:relative;aspect-ratio:1/1.02}
+.collage figure{position:absolute;margin:0;border-radius:24px;overflow:hidden;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.c1{left:0;top:0;width:62%;aspect-ratio:4/5;transform:rotate(-4deg)}
+.c2{right:0;bottom:0;width:58%;aspect-ratio:4/5;transform:rotate(3deg)}
+.plus{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--blush);color:var(--cocoa);display:grid;place-items:center;font-size:40px;font-weight:300;box-shadow:0 0 0 10px var(--cocoa)}
+.save{position:absolute;right:6%;top:4%;z-index:3;width:120px;height:120px;border-radius:50%;background:var(--tan);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1;transform:rotate(12deg);font-size:13px}
+.save b{display:block;font-family:var(--serif);font-size:34px}
+.kit-box{margin-top:34px;padding:26px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.opt{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1.5px solid rgba(255,255,255,.16);cursor:pointer;transition:all .2s}
+.opt+.opt{margin-top:10px}
+.opt input{accent-color:var(--blush);width:20px;height:20px}
+.opt:has(input:checked){border-color:var(--blush);background:rgba(247,214,212,.08)}
+.opt .t{flex:1;font-weight:700}
+.opt .t small{display:block;font-weight:500;color:rgba(255,248,242,.65);font-size:13px}
+.opt .p{font-family:var(--serif);font-size:24px}
+.opt .p s{font-size:16px;opacity:.5;margin-right:6px}
+.pill{display:inline-block;margin-left:6px;padding:3px 8px;border-radius:99px;background:var(--blush);color:var(--cocoa);font-size:11px;font-weight:800;vertical-align:2px}
+.kit-cta{display:flex;align-items:center;gap:18px;margin-top:20px;flex-wrap:wrap}
+.kit-cta small{color:rgba(255,248,242,.65)}
+
+/* finder */
+.finder{background:var(--paper)}
+.find-box{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.find-q,.find-a{border-radius:var(--r);padding:clamp(26px,4vw,48px)}
+.find-q{background:#fff}
+.find-a{background:var(--blush);display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.find-a .face{position:absolute;right:-40px;bottom:-40px;width:240px;height:240px;border-radius:50%;object-fit:cover;opacity:.95;border:8px solid #fff}
+.dogs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.dog{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border-radius:20px;border:1.5px solid var(--line);font-weight:700;font-size:14px;transition:all .2s}
+.dog svg{height:var(--h);width:auto;color:var(--cocoa2)}
+.dog small{font-weight:500;color:var(--mute);font-size:12px}
+.dog[aria-pressed=true]{border-color:var(--cocoa);background:var(--cocoa);color:var(--cream)}
+.dog[aria-pressed=true] svg{color:var(--blush)}
+.dog[aria-pressed=true] small{color:var(--blush)}
+.rec{font-family:var(--serif);font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.03em;color:var(--cocoa);margin:8px 0 0;max-width:12ch}
+.rec-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-weight:600;color:var(--cocoa2);max-width:60%}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{padding:34px 30px;border-radius:var(--r);background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;right:16px;top:-6px;font-family:var(--serif);font-size:110px;font-weight:700;color:var(--blush);line-height:1;letter-spacing:-.05em}
+.step h3{position:relative;font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.03em;margin:60px 0 8px;color:var(--cocoa)}
+.step p{position:relative;margin:0;color:var(--mute)}
+
+/* guarantee */
+.promise{background:var(--cream);text-align:center}
+.promise .h2{max-width:14ch;margin-inline:auto}
+.promise p{max-width:46ch;margin:22px auto 34px;color:var(--mute);font-size:18px}
+.promise .badge{margin:0 auto 26px;width:150px;height:150px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-weight:700;font-size:18px;color:var(--cocoa);cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-style:normal;transition:transform .3s var(--ease)}
+details[open] summary i{transform:rotate(45deg);background:var(--cocoa);color:var(--cream)}
+details p{margin:-6px 0 24px;color:var(--mute);max-width:60ch}
+
+/* final */
+.final{padding:0 0 clamp(60px,8vw,100px)}
+.final-card{position:relative;overflow:hidden;border-radius:40px;background:var(--rose);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;align-items:center}
+.final-copy{padding:clamp(34px,6vw,80px)}
+.final .h2{color:#fff}.final .h2 em{color:var(--cocoa)}
+.final p{font-size:18px;opacity:.9;max-width:38ch;margin:18px 0 28px}
+.mail{display:flex;gap:8px;padding:8px;border-radius:999px;background:#fff;max-width:480px}
+.mail input{flex:1;border:0;background:none;font:inherit;padding:0 18px;color:var(--ink);outline:none}
+.mail .btn{height:52px}
+.mail-ok{display:none;font-weight:700;font-size:18px}
+.final form.done .mail{display:none}.final form.done .mail-ok{display:block}
+.final small{display:block;margin-top:14px;opacity:.75}
+.final-pic{align-self:stretch;min-height:420px;position:relative}
+.final-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+footer{background:var(--cocoa);color:var(--blush);padding:70px 0 120px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
+footer .logo{color:var(--cream)}
+footer h4{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan2)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none;opacity:.85}footer a:hover{opacity:1}
+.fine{margin-top:50px;padding-top:24px;border-top:1px solid rgba(247,214,212,.18);font-size:13px;opacity:.7;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-giant{font-family:var(--serif);font-weight:700;font-size:clamp(90px,21vw,320px);line-height:.8;letter-spacing:-.06em;color:var(--cocoa2);margin:40px 0 -40px;text-align:center;user-select:none}
+
+/* sticky mobile bar + drawer + toast */
+.sticky{position:fixed;z-index:60;left:12px;right:12px;bottom:12px;display:none;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(75,42,31,.95);color:var(--cream);backdrop-filter:blur(10px);box-shadow:0 20px 40px -10px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .45s var(--ease)}
+.sticky.show{transform:none}
+.sticky .t{flex:1;font-size:14px;line-height:1.2;font-weight:700}
+.sticky .t small{display:block;font-weight:500;color:var(--blush)}
+.sticky .btn{height:46px;padding:0 20px;font-size:15px}
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(42,24,18,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:fixed;z-index:90;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cream);transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dr-head h3{margin:0;font-family:var(--serif);font-size:28px;color:var(--cocoa)}
+.x{width:40px;height:40px;border-radius:50%;background:var(--paper);font-size:22px}
+.ship{padding:16px 24px;font-size:14px;font-weight:600;color:var(--cocoa2)}
+.bar{height:8px;border-radius:9px;background:var(--paper);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tan),var(--rose));width:0;transition:width .5s var(--ease)}
+.lines{flex:1;overflow:auto;padding:0 24px;display:grid;align-content:start;gap:14px}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:12px;border-radius:18px;background:#fff}
+.line img{width:72px;height:72px;border-radius:12px;object-fit:cover}
+.line b{display:block;color:var(--cocoa)}.line small{color:var(--mute)}
+.line .rm{font-size:13px;color:var(--mute);text-decoration:underline}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.dr-foot{padding:20px 24px 28px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:14px;color:var(--cocoa)}
+.dr-foot .btn{width:100%}
+.dr-foot small{display:block;text-align:center;margin-top:10px;color:var(--mute)}
+.toast{position:fixed;z-index:100;left:50%;top:20px;transform:translate(-50%,-150%);padding:14px 20px;border-radius:99px;background:var(--cocoa);color:var(--cream);font-weight:700;font-size:14px;transition:transform .45s var(--ease);box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* responsive */
+@media (max-width:980px){
+  .links{display:none}.bag{margin-left:auto}
+  .hero-grid,.why-grid,.det-grid,.kit-grid,.find-box,.faq,.final-card{grid-template-columns:1fr}
+  .hero-grid{text-align:center;justify-items:center;gap:56px;min-height:0;padding-top:10px}
+  .lede{margin-inline:auto}.cta-row,.trust{justify-content:center}
+  .hero-copy{display:contents}
+  .hero .eyebrow{order:1}.hero h1{order:2;margin:0}.lede{order:3;margin:0}.hc-cta{order:4}.stage{order:5;margin-top:10px}.hc-trust{order:6;margin-top:0}
+  .hero-grid{gap:18px}
+  .giant{top:auto;bottom:16%;transform:translate(-50%,0) translateY(calc(var(--py,0) * 1px));font-size:42vw}
+  .stage{width:min(330px,82%)}
+  .s1{left:-48px}.s2{right:-40px}.s3{left:-26px}
+  .why-pic{position:relative;top:0}
+  .sec-head{flex-direction:column;align-items:start}
+  .final-pic{min-height:320px;order:-1}
+  .foot{grid-template-columns:1fr 1fr}
+  .sticky{display:flex}
+}
+@media (max-width:640px){
+  .wrap{width:min(100% - 28px,1240px)}
+  .prods,.steps{grid-template-columns:1fr}
+  .nav{height:64px}.logo{font-size:24px}
+  .bag .lbl{display:none}
+  .hero h1{font-size:clamp(48px,14vw,70px)}
+  .ann2{display:none}
+  .lede{font-size:16px;max-width:34ch}
+  .scroll-cue{display:none}
+  .hero-grid{padding-bottom:70px}
+  .trust{font-size:13px;gap:8px 16px}
+  .sticker{padding:9px 12px;font-size:12px;border-radius:14px}.sticker .ic{width:30px;height:30px;font-size:15px;border-radius:9px}.sticker small{font-size:11px}
+  .s1{left:-30px}.s2{right:-24px}.s3{left:-16px}
+  .note{display:none}
+  .dogs{grid-template-columns:repeat(2,1fr)}
+  .rec-list{max-width:100%}.find-a .face{width:150px;height:150px;right:-20px;bottom:-20px;opacity:.35}
+  .collage{aspect-ratio:1/1.1}
+  .save{width:96px;height:96px;font-size:11px}.save b{font-size:26px}
+  .mail{flex-direction:column;border-radius:24px}.mail input{height:50px}
+  .card-body{padding:22px}
+  .kit-box{padding:16px}
+  .opt{display:grid;grid-template-columns:20px 1fr;gap:6px 12px;padding:14px}
+  .opt .p{grid-column:2;font-size:22px}
+  .pillar{grid-template-columns:56px 1fr;padding:20px}.pillar .num{width:56px;height:56px;font-size:24px;border-radius:16px}
+  .foot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 em path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<div class="ann">Free shipping on orders over <b data-cfg="freeShip">$50</b><span class="ann2"> · 30-day full-bowl guarantee</span></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="Pawora home">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><ellipse cx="16" cy="21" rx="7.5" ry="6.5"/><ellipse cx="7" cy="13" rx="3" ry="4" transform="rotate(-18 7 13)"/><ellipse cx="25" cy="13" rx="3" ry="4" transform="rotate(18 25 13)"/><ellipse cx="12.2" cy="7.5" rx="3" ry="4"/><ellipse cx="19.8" cy="7.5" rx="3" ry="4"/></svg>
+      Pawora
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#shop">Shop</a><a href="#why">Why Pawora</a><a href="#kit">The Kit</a><a href="#finder">Size finder</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="bag" id="bagBtn" aria-label="Open bag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="lbl">Bag</span><span class="n" id="bagN">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="giant" aria-hidden="true">Pawora</div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow rv">Premium dog food &amp; leather gear</span>
+      <h1 class="rv d1">Food worth <em>running<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 80 4, 200 2, 297 12" fill="none" stroke="#c8773a" stroke-width="5" stroke-linecap="round"/></svg></em> for.</h1>
+      <p class="lede rv d2">Chicken &amp; brown rice in every bowl, and a hand-finished leather harness for every walk. Made for dogs who go all in.</p>
+      <div class="cta-row rv d3 hc-cta">
+        <a class="btn btn-main" href="#kit">Shop the starter kit <span class="arr">→</span></a>
+        <span class="price-note">from <b data-cfg="foodFrom">$34</b> · cancel anytime</span>
+      </div>
+      <ul class="trust rv d3 hc-trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>30-day full-bowl guarantee</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Free shipping over <span data-cfg="freeShip">$50</span></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Skip or cancel in one click</li>
+      </ul>
+    </div>
+
+    <div class="stage rv d2">
+      <div class="note" aria-hidden="true">that face!<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M50 4 C 40 26, 20 32, 6 30"/><path d="M14 24 L5 30 L15 35"/></svg></div>
+      <div class="phone">
+        <video id="hv" autoplay muted loop playsinline preload="auto" poster="media/zoomies-poster.jpg" aria-label="A husky runs across a park toward a pink bag of Pawora dog food">
+          <source src="media/zoomies.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="sticker s1"><span class="ic">🍗</span><span>Chicken &amp; Brown Rice<small>the recipe in the bag</small></span></div>
+      <div class="sticker s2"><span class="ic">💪</span><span>High protein<small>for big appetites</small></span></div>
+      <div class="sticker s3"><span class="ic">✨</span><span>Shiny coat<small>healthy digestion too</small></span></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">scroll<i></i></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-track">
+  <span>High protein</span><span>Healthy digestion</span><span>Shiny coat</span><span>Chicken &amp; brown rice</span><span>Leather that softens with every walk</span>
+  <span>High protein</span><span>Healthy digestion</span><span>Shiny coat</span><span>Chicken &amp; brown rice</span><span>Leather that softens with every walk</span>
+</div></div>
+
+<!-- SHOP -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">The essentials</span><h2 class="rv d1">Two things.<br><em>Every</em> good day.</h2></div>
+      <p class="rv d2">One bag for the bowl, one harness for the walk. That's the whole Pawora range, and we make both properly.</p>
+    </div>
+    <div class="prods">
+      <article class="card rv" data-prod="food">
+        <div class="card-img"><span class="tag hot">Bestseller</span><img src="media/pouch-crop.webp" alt="Pink Pawora Premium Dog Food bag, Chicken &amp; Brown Rice" loading="lazy" style="object-position:50% 40%"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <div><h3>Premium Dog Food</h3><p class="sub">Chicken &amp; Brown Rice</p></div>
+            <div class="price" data-price>$34</div>
+          </div>
+          <div class="chips" role="group" aria-label="Bag size" data-opts></div>
+          <ul class="perks"><li>High protein</li><li>Healthy digestion</li><li>Shiny coat</li></ul>
+          <button class="btn btn-main add" data-add>Add to bag <span class="arr">+</span></button>
+        </div>
+      </article>
+      <article class="card rv d1" data-prod="harness">
+        <div class="card-img"><span class="tag">New</span><img src="media/husky-harness.webp" alt="Husky wearing a tan leather Pawora harness" loading="lazy" style="object-position:50% 30%"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <div><h3>Leather Harness</h3><p class="sub">Tan, hand-finished</p></div>
+            <div class="price" data-price>$68</div>
+          </div>
+          <div class="chips" role="group" aria-label="Harness size" data-opts></div>
+          <ul class="perks"><li>Padded chest plate</li><li>Quick-release buckle</li><li>Not sure? <a href="#finder">Size finder</a></li></ul>
+          <button class="btn btn-main add" data-add>Add to bag <span class="arr">+</span></button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why" id="why">
+  <div class="wrap why-grid">
+    <div class="why-pic rv">
+      <img src="media/run-to-bowl.webp" alt="A husky on a pink lead runs toward a bag of Pawora food held up to the camera" loading="lazy">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="c1" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text font-size="10.5" font-weight="700" letter-spacing="3.2" fill="#f7d6d4" font-family="Plus Jakarta Sans, sans-serif"><textPath href="#c1">REAL FOOD · REAL ZOOMIES · </textPath></text></svg>
+        <b>🐾</b>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Why Pawora</span>
+      <h2 class="h2 rv d1">The bowl they<br><em>sprint</em> to.</h2>
+      <div class="pillars">
+        <div class="pillar rv"><span class="num">🍗</span><div><h3>High protein</h3><p>Chicken leads the recipe, with brown rice alongside. Built for dogs who spend the day on the move.</p></div></div>
+        <div class="pillar rv d1"><span class="num">🌾</span><div><h3>Healthy digestion</h3><p>A simple recipe with whole grains. Switch over 7 days and their tummy keeps up.</p></div></div>
+        <div class="pillar rv d2"><span class="num">✨</span><div><h3>Shiny coat</h3><p>Good food shows on the outside too. You'll notice it on the walk.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section class="sec details" id="harness">
+  <div class="wrap det-grid">
+    <div class="det-pic rv">
+      <img src="media/harness-buckle.webp" alt="Hands fastening the metal buckle on a tan leather harness worn by a husky" loading="lazy">
+      <button class="hot-dot" style="left:53%;top:41%" data-d="0" aria-label="Quick-release buckle" aria-expanded="false">1</button>
+      <button class="hot-dot" style="left:38%;top:24%" data-d="1" aria-label="Padded chest plate" aria-expanded="false">2</button>
+      <button class="hot-dot" style="left:33%;top:72%" data-d="2" aria-label="Adjustable straps" aria-expanded="false">3</button>
+    </div>
+    <div>
+      <span class="eyebrow rv">The harness</span>
+      <h2 class="h2 rv d1">It's all in<br>the <em>details.</em></h2>
+      <ul class="det-list" id="detList">
+        <li data-d="0"><span class="k">i.</span><div><h3>Quick-release metal buckle</h3><p>On and off in one click, even when they're already at the door.</p></div></li>
+        <li data-d="1"><span class="k">ii.</span><div><h3>Padded, stitched chest plate</h3><p>Spreads the pull across the chest, not the throat.</p></div></li>
+        <li data-d="2"><span class="k">iii.</span><div><h3>Leather that moves with them</h3><p>Adjustable straps for a snug fit. It softens and darkens with every walk.</p></div></li>
+      </ul>
+      <a class="btn btn-ghost" href="#shop" data-jump="harness">Choose your size</a>
+    </div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section class="sec kit" id="kit">
+  <div class="wrap kit-grid">
+    <div class="collage rv">
+      <figure class="c1"><img src="media/husky-harness.webp" alt="Husky in the leather harness" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure class="c2"><img src="media/run-to-bowl.webp" alt="Husky running to the food bag" loading="lazy" style="object-position:50% 70%"></figure>
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="save"><span><b data-kit-save>$15</b>saved</span></div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Best value</span>
+      <h2 class="h2 rv d1">The Walk &amp;<br><em>Bowl</em> Kit.</h2>
+      <p class="rv d2" style="color:rgba(255,248,242,.75);max-width:42ch;margin:18px 0 0">A bag of Premium Dog Food and the Leather Harness, together. Most new Pawora dogs start here.</p>
+      <form class="kit-box rv d3" id="kitForm">
+        <fieldset style="border:0;margin:0;padding:0"><legend class="sr">Purchase type</legend>
+          <label class="opt"><input type="radio" name="plan" value="sub" checked><span class="t">Subscribe &amp; save <span class="pill" data-cfg="subOff">15% off</span><small>Food ships every <span data-cfg="every">4 weeks</span>. Skip or cancel anytime.</small></span><span class="p" data-kit-p="sub"></span></label>
+          <label class="opt"><input type="radio" name="plan" value="once"><span class="t">One-time purchase<small>Kit price, no subscription.</small></span><span class="p" data-kit-p="once"></span></label>
+        </fieldset>
+        <div class="kit-cta">
+          <button class="btn btn-blush" type="submit">Add the kit to bag <span>→</span></button>
+          <small>Free shipping · 30-day guarantee</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FINDER -->
+<section class="sec finder" id="finder">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">30-second size finder</span><h2 class="rv d1">How big is<br>your <em>best friend?</em></h2></div>
+      <p class="rv d2">Tap their size. We'll match the harness and the bag that lasts about a month.</p>
+    </div>
+    <div class="find-box">
+      <div class="find-q rv">
+        <b style="color:var(--cocoa)">My dog weighs about…</b>
+        <div class="dogs" id="dogs" role="group" aria-label="Dog weight"></div>
+      </div>
+      <div class="find-a rv d1" aria-live="polite">
+        <div><span class="eyebrow">We'd pick</span><p class="rec" id="rec">Tap a size to see your match.</p></div>
+        <ul class="rec-list" id="recList"></ul>
+        <button class="btn btn-main" id="recAdd" style="align-self:start" disabled>Add my match <span class="arr">+</span></button>
+        <img class="face" src="media/husky-face.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow rv">How it works</span><h2 class="rv d1">Easy as <em>sit.</em></h2></div></div>
+    <div class="steps">
+      <div class="step rv"><h3>Pick your kit</h3><p>Food, harness or both. Use the size finder if you're not sure.</p></div>
+      <div class="step rv d1"><h3>We deliver</h3><p>Shipped to your door. Subscriptions arrive before the bag runs out.</p></div>
+      <div class="step rv d2"><h3>Switch over 7 days</h3><p>Mix a little more Pawora into their old food each day. Then watch the zoomies.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="sec promise">
+  <div class="wrap">
+    <div class="badge rv" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><defs><path id="c2" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text font-size="10.5" font-weight="700" letter-spacing="3.4" fill="#f7d6d4" font-family="Plus Jakarta Sans, sans-serif"><textPath href="#c2">FULL-BOWL GUARANTEE · 30 DAYS · </textPath></text></svg>
+      <b>30</b>
+    </div>
+    <h2 class="h2 rv d1">If they don't <em>love it,</em> it's on us.</h2>
+    <p class="rv d2">Try Pawora for 30 days. If your dog isn't clearing the bowl, tell us and we'll refund the bag. Keep the rest.</p>
+    <a class="btn btn-main rv d3" href="#kit">Start with the kit <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div><span class="eyebrow rv">Questions</span><h2 class="h2 rv d1">Good <em>questions.</em></h2><p class="rv d2" style="color:var(--mute);margin-top:18px">Something else? Message us and a real person replies.</p></div>
+    <div class="rv d1">
+      <details open><summary>What's in the food?<i>+</i></summary><p>Our first recipe is Chicken &amp; Brown Rice: high protein, made for healthy digestion and a shiny coat. The full ingredient list and feeding guide are printed on every bag.</p></details>
+      <details><summary>How do I switch my dog over?<i>+</i></summary><p>Over 7 days. Start with about a quarter Pawora mixed into their usual food and add a little more each day until the bowl is all Pawora.</p></details>
+      <details><summary>Can I pause or cancel my subscription?<i>+</i></summary><p>Yes. Skip a delivery, change how often it comes, or cancel in one click. No calls, no forms.</p></details>
+      <details><summary>What if the harness doesn't fit?<i>+</i></summary><p>Swap it for another size for free within 30 days. Use the size finder above, or measure around the widest part of their chest.</p></details>
+      <details><summary>How does the guarantee work?<i>+</i></summary><p>If your dog doesn't like the food in the first 30 days, tell us and we'll refund that bag.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <div class="final-copy">
+        <h2 class="h2 rv">Join the <em>pack.</em></h2>
+        <p class="rv d1">Take <b data-cfg="welcomeOff">15% off</b> your first order, plus walk tips and first dibs on new recipes.</p>
+        <form id="mailForm" class="rv d2" novalidate>
+          <div class="mail"><label class="sr" for="em">Email</label><input id="em" type="email" placeholder="your@email.com" autocomplete="email" required><button class="btn btn-main" type="submit">Get my code</button></div>
+          <div class="mail-ok">🐾 You're in. Your code is on its way.</div>
+          <small>No spam. Unsubscribe anytime.</small>
+        </form>
+      </div>
+      <div class="final-pic"><img src="media/husky-face.webp" alt="Smiling husky with blue eyes" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><ellipse cx="16" cy="21" rx="7.5" ry="6.5"/><ellipse cx="7" cy="13" rx="3" ry="4" transform="rotate(-18 7 13)"/><ellipse cx="25" cy="13" rx="3" ry="4" transform="rotate(18 25 13)"/><ellipse cx="12.2" cy="7.5" rx="3" ry="4"/><ellipse cx="19.8" cy="7.5" rx="3" ry="4"/></svg>Pawora</a><p style="max-width:30ch;opacity:.8">Premium dog food and leather gear for dogs who go all in.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop">Dog food</a></li><li><a href="#shop">Harness</a></li><li><a href="#kit">Walk &amp; Bowl Kit</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#finder">Size finder</a></li><li><a href="#faq">FAQ</a></li><li><a href="#faq">Shipping &amp; returns</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li></ul></div>
+    </div>
+    <div class="foot-giant" aria-hidden="true">Pawora</div>
+    <div class="fine"><span>Pawora is a concept brand. Images and video are AI-generated. Prices, sizes and offers are placeholders.</span><span>© 2026 Pawora · preview build</span></div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><span class="t">Walk &amp; Bowl Kit<small>save <span data-kit-save>$15</span> · free shipping</small></span><a class="btn btn-blush" href="#kit">Shop now</a></div>
+
+<div id="cart" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Your bag">
+    <div class="dr-head"><h3>Your bag</h3><button class="x" data-close aria-label="Close bag">×</button></div>
+    <div class="ship" id="ship"></div>
+    <div class="lines" id="lines"></div>
+    <div class="dr-foot"><div class="total"><span>Subtotal</span><span id="sub">$0</span></div><button class="btn btn-main" id="checkout">Checkout <span class="arr">→</span></button><small>30-day full-bowl guarantee</small></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---- CONFIG: edit prices, sizes and offers here (all placeholders) ---- */
+const CONFIG = {
+  currency: "$",
+  freeShippingOver: 50,
+  subscribeOff: 0.15,        // Subscribe & save
+  every: "4 weeks",
+  welcomeOff: "15% off",
+  kitSave: 15,               // one-time kit discount vs buying separately
+  checkoutUrl: "",           // e.g. your Shopify checkout. Empty = demo toast.
+  food: { name: "Premium Dog Food", img: "media/pouch-crop.webp", sizes: [
+    { id: "2kg",  label: "2 kg",  price: 34 },
+    { id: "6kg",  label: "6 kg",  price: 79 },
+    { id: "12kg", label: "12 kg", price: 139 } ], def: "2kg" },
+  harness: { name: "Leather Harness", img: "media/husky-harness.webp", sizes: [
+    { id: "S", label: "S", price: 68 }, { id: "M", label: "M", price: 68 },
+    { id: "L", label: "L", price: 74 }, { id: "XL", label: "XL", price: 74 } ], def: "L" },
+  // size finder: weight band -> harness size + bag size
+  finder: [
+    { id: "s",  label: "Small",  w: "under 10 kg", h: 34, harness: "S",  bag: "2kg",  note: "Little legs, big plans." },
+    { id: "m",  label: "Medium", w: "10–20 kg",    h: 44, harness: "M",  bag: "6kg",  note: "The everyday adventurer." },
+    { id: "l",  label: "Large",  w: "20–35 kg",    h: 54, harness: "L",  bag: "12kg", note: "Husky-sized zoomies." },
+    { id: "xl", label: "X-Large",w: "35 kg +",     h: 62, harness: "XL", bag: "12kg", note: "Gentle giant energy." } ]
+};
+/* ----------------------------------------------------------------------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>CONFIG.currency+(Math.round(n*100)/100).toFixed(n%1?2:0);
+const P={food:CONFIG.food,harness:CONFIG.harness};
+const sizeOf=(p,id)=>P[p].sizes.find(s=>s.id===id);
+
+// config text
+const fill={freeShip:money(CONFIG.freeShippingOver),foodFrom:money(Math.min(...P.food.sizes.map(s=>s.price))),subOff:Math.round(CONFIG.subscribeOff*100)+"% off",every:CONFIG.every,welcomeOff:CONFIG.welcomeOff};
+$$("[data-cfg]").forEach(el=>{if(fill[el.dataset.cfg])el.textContent=fill[el.dataset.cfg]});
+$$("[data-kit-save]").forEach(el=>el.textContent=money(CONFIG.kitSave));
+
+// product cards
+const sel={food:P.food.def,harness:P.harness.def};
+$$("[data-prod]").forEach(card=>{
+  const p=card.dataset.prod, box=$("[data-opts]",card), price=$("[data-price]",card);
+  const draw=()=>{box.innerHTML="";P[p].sizes.forEach(s=>{const b=document.createElement("button");b.className="chip";b.textContent=s.label;b.setAttribute("aria-pressed",s.id===sel[p]);b.onclick=()=>{sel[p]=s.id;draw()};box.append(b)});price.textContent=money(sizeOf(p,sel[p]).price);kitPrices()};
+  card.redraw=draw;draw();
+  $("[data-add]",card).onclick=()=>add({key:p+"-"+sel[p],name:P[p].name,variant:sizeOf(p,sel[p]).label,price:sizeOf(p,sel[p]).price,img:P[p].img});
+});
+
+// kit
+function kitPrices(){
+  const base=sizeOf("food",sel.food).price+sizeOf("harness",sel.harness).price-CONFIG.kitSave;
+  const sub=sizeOf("food",sel.food).price*(1-CONFIG.subscribeOff)+sizeOf("harness",sel.harness).price-CONFIG.kitSave;
+  const full=sizeOf("food",sel.food).price+sizeOf("harness",sel.harness).price;
+  $('[data-kit-p="once"]').innerHTML=`<s>${money(full)}</s>${money(base)}`;
+  $('[data-kit-p="sub"]').innerHTML=`<s>${money(full)}</s>${money(sub)}`;
+  return {base,sub};
+}
+$("#kitForm").addEventListener("submit",e=>{
+  e.preventDefault();const plan=new FormData(e.target).get("plan"),k=kitPrices();
+  add({key:"kit-"+plan+"-"+sel.food+"-"+sel.harness,name:"Walk & Bowl Kit",variant:`${sizeOf("food",sel.food).label} food · ${sel.harness} harness${plan==="sub"?" · every "+CONFIG.every:""}`,price:plan==="sub"?k.sub:k.base,img:P.harness.img});
+});
+
+// finder
+let pick=null;
+const dogSvg='<svg viewBox="0 0 64 48" fill="currentColor" aria-hidden="true"><path d="M50 6l4-5 2 7 5 3-3 5h-4l-3 6v18h-5V30H20l-2 10h-5l1-14c-4-2-6-6-5-11-3 0-5-2-5-4 3 1 6 0 8-2 2 4 6 5 11 5h20l3-7c0-5 1-7 4-9z"/></svg>';
+CONFIG.finder.forEach(f=>{const b=document.createElement("button");b.className="dog";b.style.setProperty("--h",f.h+"px");b.innerHTML=`${dogSvg}${f.label}<small>${f.w}</small>`;b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{pick=f;$$(".dog").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    $("#rec").textContent=f.note;
+    $("#recList").innerHTML=`<li>Leather Harness · size ${f.harness}</li><li>Premium Dog Food · ${sizeOf("food",f.bag).label} bag</li>`;
+    $("#recAdd").disabled=false;
+    sel.harness=f.harness;sel.food=f.bag;$$("[data-prod]").forEach(c=>c.redraw())};
+  $("#dogs").append(b)});
+$("#recAdd").onclick=()=>{if(!pick)return;
+  add({key:"harness-"+pick.harness,name:P.harness.name,variant:pick.harness,price:sizeOf("harness",pick.harness).price,img:P.harness.img},true);
+  add({key:"food-"+pick.bag,name:P.food.name,variant:sizeOf("food",pick.bag).label,price:sizeOf("food",pick.bag).price,img:P.food.img})};
+
+// cart
+let cart=[];try{cart=JSON.parse(localStorage.getItem("pawora-bag")||"[]")}catch(e){}
+function add(item,quiet){const f=cart.find(x=>x.key===item.key);f?f.qty++:cart.push({...item,qty:1});save();if(!quiet){toast(`Added: ${item.name}`);const b=$("#bagBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");setTimeout(openCart,450)}}
+function save(){localStorage.setItem("pawora-bag",JSON.stringify(cart));render()}
+function render(){
+  const n=cart.reduce((a,x)=>a+x.qty,0),t=cart.reduce((a,x)=>a+x.qty*x.price,0);
+  $("#bagN").textContent=n;$("#sub").textContent=money(t);
+  const left=CONFIG.freeShippingOver-t;
+  $("#ship").innerHTML=(left>0?`You're <b>${money(left)}</b> away from free shipping`:`🎉 You've unlocked <b>free shipping</b>`)+`<div class="bar"><i style="width:${Math.min(100,t/CONFIG.freeShippingOver*100)}%"></i></div>`;
+  $("#lines").innerHTML=cart.length?cart.map((x,i)=>`<div class="line"><img src="${x.img}" alt=""><div><b>${x.name}</b><small>${x.variant} · qty ${x.qty}</small></div><div style="text-align:right"><b>${money(x.price*x.qty)}</b><button class="rm" data-rm="${i}">Remove</button></div></div>`).join(""):`<div class="empty">Your bag is empty.<br>Their bowl is too. 🐾</div>`;
+  $$("[data-rm]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save()});
+}
+const cartEl=$("#cart");
+function openCart(){document.body.classList.add("open");cartEl.setAttribute("aria-hidden","false");setTimeout(()=>$(".x").focus(),300)}
+function closeCart(){document.body.classList.remove("open");cartEl.setAttribute("aria-hidden","true")}
+$("#bagBtn").onclick=openCart;$$("[data-close]").forEach(b=>b.onclick=closeCart);
+addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+$("#checkout").onclick=()=>{if(!cart.length)return toast("Add something first 🐾");CONFIG.checkoutUrl?location.href=CONFIG.checkoutUrl:toast("Checkout isn't connected in this preview")};
+render();
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
+
+// email
+$("#mailForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#em").value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){$("#em").focus();return toast("Check that email address")}e.target.classList.add("done")});
+
+// details hotspots
+const dl=$("#detList");
+function focusD(i){$$(".hot-dot").forEach(d=>d.setAttribute("aria-expanded",d.dataset.d==i));$$("li",dl).forEach(l=>l.classList.toggle("on",l.dataset.d==i));dl.classList.add("focus")}
+$$(".hot-dot").forEach(d=>d.onclick=()=>focusD(d.dataset.d));
+$$("li",dl).forEach(l=>{l.onmouseenter=l.onclick=()=>focusD(l.dataset.d)});
+dl.onmouseleave=()=>{dl.classList.remove("focus");$$(".hot-dot").forEach(d=>d.setAttribute("aria-expanded","false"))};
+
+// reveal, header, sticky bar, parallax
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+$$(".rv").forEach(el=>io.observe(el));
+const hdr=$("header"),giant=$(".giant"),sticky=$("#sticky"),kit=$("#kit"),hero=$(".hero");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tick=false;
+addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{
+  const y=scrollY;hdr.classList.toggle("solid",y>40);
+  if(!still)giant.style.setProperty("--py",y*.25);
+  const kr=kit.getBoundingClientRect();
+  sticky.classList.toggle("show",y>hero.offsetHeight*.8&&!(kr.top<innerHeight&&kr.bottom>0));
+  tick=false})},{passive:true});
+
+// video: pause off-screen, respect reduced motion
+const hv=$("#hv");
+if(still){hv.removeAttribute("autoplay");hv.pause()}
+else new IntersectionObserver(([e])=>{e.isIntersecting?hv.play().catch(()=>{}):hv.pause()}).observe(hv);
+</script>
+</body>
+</html>
