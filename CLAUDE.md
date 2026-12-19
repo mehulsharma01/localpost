@@ -21,6 +21,11 @@
 - Never use this style for Glimsera or LocalPost work, and never use another style for ads by Mayur.
 - Always send snapshots for approval before rendering the video. No name or handle in the video. Real ads and real numbers only. No paid AI generation without approval.
 
+## AI product films (clean video ads)
+- For natural, story-led AI video ads for products (perfume, shoes, jewellery, bags, beauty), use `product-films/README.md`: the 11 saved inspiration reels, the 8 reusable formats, and the workflow.
+- Clean film only: no UI, no overlays. Not the ads by Mayur reel style.
+- Always attach the model and product reference images. Run a 4-second test before the full film. Get approval and quote credits before any generation.
+
 ## Rules
 - This repo is **public**. Never commit leads, tokens or customer data.
 - Never promise bookings, growth or "viral".
